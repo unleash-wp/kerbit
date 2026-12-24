@@ -1,0 +1,66 @@
+.wp-block-cover {
+	overflow: clip;
+}
+
+/* Text on a picture always stands on dark, in every style variation. */
+.wp-block-cover:has(> :is(.wp-block-cover__image-background, .wp-block-cover__video-background)) {
+	--wp--preset--color--base: var(--wp--preset--color--smoke);
+	--wp--preset--color--contrast: var(--wp--preset--color--glow);
+	--wp--preset--color--muted: var(--wp--preset--color--glow);
+	--wp--preset--color--accent: var(--wp--preset--color--ember);
+	color: var(--wp--preset--color--glow);
+	color-scheme: dark;
+}
+
+/* A line of text is hard to read on a light plate, so this button brings its own ground. */
+:is(.wp-block-cover:has(> :is(.wp-block-cover__image-background, .wp-block-cover__video-background)), .kerbit-header--over) .is-style-outline > .wp-block-button__link:not(.has-background) {
+	background-color: color-mix(in srgb, var(--wp--preset--color--smoke) 70%, transparent);
+}
+
+.wp-block-cover.alignfull {
+	padding-inline: var(--wp--style--root--padding-left);
+}
+
+/* The picture has no edge. It comes out of the dark ground. */
+:where(.wp-block-cover.is-style-fade) {
+	--kerbit-picture: 34%;
+	--kerbit-mask: linear-gradient(#000 60%, transparent);
+}
+
+.wp-block-cover.is-style-fade {
+	isolation: isolate;
+	background-color: var(--wp--preset--color--smoke);
+}
+
+.wp-block-cover.is-style-fade > .wp-block-cover__image-background {
+	bottom: auto;
+	height: 24rem;
+	mask-image: var(--kerbit-mask);
+}
+
+.wp-block-cover.is-style-fade {
+	padding-block: 23rem var(--wp--preset--spacing--50);
+}
+
+@media (min-width: 64rem) {
+	:where(.wp-block-cover.is-style-fade) {
+		--kerbit-mask: linear-gradient(90deg, transparent, #000 35%);
+	}
+
+	.wp-block-cover.is-style-fade > .wp-block-cover__image-background {
+		inset-inline-start: var(--kerbit-picture);
+		width: calc(100% - var(--kerbit-picture));
+		height: 100%;
+		mask-composite: intersect;
+	}
+
+	/* Core keeps the direction of a cover from left to right, so the picture changes its side here. */
+	.wp-block-cover.is-style-fade > .wp-block-cover__image-background:dir(rtl) {
+		inset-inline-start: 0;
+		scale: -1 1;
+	}
+
+	.wp-block-cover.is-style-fade {
+		padding-block: var(--wp--preset--spacing--50);
+	}
+}

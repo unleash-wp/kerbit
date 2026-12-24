@@ -1,0 +1,120 @@
+/* Rows with an icon, a name and a sentence. The line between them draws itself. */
+.kerbit-features > * {
+	position: relative;
+	padding-block: 1.75rem;
+}
+
+.kerbit-features > * + *::before {
+	position: absolute;
+	inset: 0 0 auto;
+	content: "";
+	border-block-start: 1px solid color-mix(in srgb, var(--wp--preset--color--accent) 35%, transparent);
+	transform-origin: 0 50%;
+}
+
+.kerbit-features > :dir(rtl)::before {
+	transform-origin: 100% 50%;
+}
+
+.kerbit-features .wp-block-icon {
+	flex: none;
+	color: var(--wp--preset--color--accent);
+}
+
+.kerbit-features p {
+	max-width: 28rem;
+}
+
+/* The picture beside the rows is as tall as the rows. */
+.kerbit-tall {
+	height: 24rem;
+	margin: 0;
+	overflow: clip;
+	border-radius: var(--wp--custom--radius--picture);
+}
+
+/* The editor writes a height on the picture itself, so the minimum does the same work there. */
+.wp-block-image.kerbit-tall img {
+	width: 100%;
+	height: 100%;
+	min-height: 100%;
+	object-fit: cover;
+}
+
+@media (min-width: 48.875rem) {
+	.wp-block-columns:has(> .wp-block-column > .kerbit-tall:only-child) > .wp-block-column:has(> .kerbit-tall:only-child) {
+		position: relative;
+		align-self: stretch;
+		min-height: 30rem;
+	}
+
+	.wp-block-column > .kerbit-tall:only-child {
+		position: absolute;
+		inset: 0;
+		height: auto;
+	}
+}
+
+@media (min-width: 64rem) {
+	.wp-block-columns:has(> .wp-block-column > .kerbit-tall:only-child) > .wp-block-column:has(> .kerbit-tall:only-child) {
+		min-height: 40rem;
+	}
+}
+
+/* A picture that runs to the edge of the window. */
+.wp-block-columns.kerbit-edge {
+	gap: var(--wp--preset--spacing--50) var(--wp--preset--spacing--60);
+	padding-inline-end: max(var(--wp--style--root--padding-left), 50% + var(--wp--style--root--padding-left) - var(--wp--style--global--wide-size) / 2);
+}
+
+.kerbit-edge .kerbit-tall,
+.kerbit-edge .wp-block-image.kerbit-tall img {
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+}
+
+@media (max-width: 48.874rem) {
+	.kerbit-edge .kerbit-tall,
+	.kerbit-edge .wp-block-image.kerbit-tall img {
+		border-radius: 0;
+	}
+
+	.wp-block-columns.kerbit-edge > :last-child {
+		padding-inline-start: var(--wp--style--root--padding-left);
+	}
+
+	.wp-block-columns.kerbit-edge {
+		padding-inline-end: 0;
+	}
+
+	.wp-block-columns.kerbit-edge > :last-child {
+		padding-inline-end: var(--wp--style--root--padding-left);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.kerbit-features > * + *::before {
+			animation: kerbit-line linear both;
+			animation-timeline: view();
+			animation-range: entry 0% cover 30%;
+		}
+
+		@keyframes kerbit-line {
+			from {
+				transform: scaleX(0);
+			}
+		}
+	}
+
+	.kerbit-features > :hover .is-style-flame svg {
+		transform-origin: 50% 90%;
+		animation: kerbit-flicker calc(var(--wp--custom--motion--slow) * 1.75) var(--wp--custom--motion--ease) infinite;
+	}
+
+	@keyframes kerbit-flicker {
+		50% {
+			transform: scale(0.94, 1.08) skewX(-3deg);
+		}
+	}
+}

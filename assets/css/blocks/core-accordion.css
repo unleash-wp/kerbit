@@ -1,0 +1,81 @@
+.wp-block-accordion {
+	border-block-end: 1px solid var(--wp--preset--color--line);
+}
+
+.wp-block-accordion > .wp-block-accordion-item {
+	margin-block: 0;
+	border-block-start: 1px solid var(--wp--preset--color--line);
+}
+
+.wp-block-accordion-heading .wp-block-accordion-heading__toggle {
+	gap: 1.5rem;
+	padding-block: 1.5rem;
+	overflow: visible;
+}
+
+.wp-block-accordion-heading__toggle-title {
+	min-width: 0;
+}
+
+.wp-block-accordion-heading__toggle:hover .wp-block-accordion-heading__toggle-title {
+	text-decoration: none;
+}
+
+.wp-block-accordion-heading__toggle:hover,
+.wp-block-accordion-item.is-open > .wp-block-accordion-heading {
+	color: var(--wp--preset--color--accent);
+}
+
+.wp-block-accordion-heading__toggle:focus-visible {
+	outline: 0.25rem solid var(--wp--preset--color--accent);
+	outline-offset: 0.25rem;
+}
+
+/* The plus sign of the block is text. An arrow takes its place. */
+.wp-block-accordion-heading__toggle-icon {
+	flex: none;
+	width: 1.5rem;
+	height: 1.5rem;
+	font-size: 0;
+	background-color: currentcolor;
+	mask: url("../../icons/chevron-down.svg") center / contain no-repeat;
+}
+
+.wp-block-accordion-item.is-open > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon {
+	transform: rotate(180deg);
+}
+
+.wp-block-accordion-item > .wp-block-accordion-panel {
+	margin-block-start: 0;
+}
+
+.wp-block-accordion-panel > :first-child {
+	margin-block-start: 0;
+}
+
+.wp-block-accordion-panel > * {
+	max-width: 42rem;
+	margin-inline: 0;
+	color: var(--wp--preset--color--muted);
+}
+
+.wp-block-accordion-panel > :last-child {
+	padding-block-end: 1.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-accordion-heading__toggle-icon {
+		transition: transform var(--wp--custom--motion--base) var(--wp--custom--motion--ease);
+	}
+
+	.wp-block-accordion-item.is-open > .wp-block-accordion-panel {
+		animation: kerbit-answer var(--wp--custom--motion--base) var(--wp--custom--motion--ease-out);
+	}
+
+	@keyframes kerbit-answer {
+		from {
+			clip-path: inset(0 0 100%);
+			opacity: 0;
+		}
+	}
+}

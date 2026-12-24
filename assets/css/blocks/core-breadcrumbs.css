@@ -1,0 +1,17 @@
+.wp-block-breadcrumbs a {
+	color: var(--wp--preset--color--muted);
+	text-decoration: none;
+}
+
+.wp-block-breadcrumbs a:hover {
+	color: var(--wp--preset--color--accent);
+}
+
+.wp-block-breadcrumbs [aria-current] {
+	font-weight: var(--wp--custom--text--medium);
+}
+
+.wp-block-breadcrumbs li {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}

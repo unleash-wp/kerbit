@@ -1,0 +1,83 @@
+/* The line with date, author and topic, and what follows a post. */
+:is(.kerbit-meta, .wp-block-post-terms, .kerbit-neighbors) a {
+	text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.25em;
+}
+
+:is(.kerbit-meta, .wp-block-post-terms, .kerbit-neighbors) a:hover {
+	text-decoration-color: currentcolor;
+}
+
+.kerbit-meta {
+	color: var(--wp--preset--color--muted);
+}
+
+.wp-block-post-terms.is-style-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.wp-block-post-terms.is-style-tags .wp-block-post-terms__separator {
+	display: none;
+}
+
+.wp-block-post-terms.is-style-tags a {
+	padding: 0.5rem 1rem;
+	text-decoration: none;
+	border: 1px solid var(--wp--preset--color--line);
+}
+
+.wp-block-post-terms.is-style-tags a:hover {
+	border-color: currentcolor;
+}
+
+.wp-block-group.kerbit-after {
+	padding-block: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
+}
+
+/* Neighbors or comments can be missing. Their empty groups leave no gap. */
+.kerbit-neighbors:not(:has(a)),
+.kerbit-comments:not(:has(*)) {
+	display: none;
+}
+
+.kerbit-neighbors {
+	padding-block: var(--wp--preset--spacing--40);
+	overflow-wrap: anywhere;
+	border-block: 1px solid var(--wp--preset--color--line);
+}
+
+.kerbit-neighbors .post-navigation-link-next {
+	margin-inline-start: auto;
+	text-align: end;
+}
+
+.kerbit-neighbors .post-navigation-link__label {
+	display: block;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--muted);
+}
+
+/* A tall picture that stays in view beside the text. */
+.wp-block-columns.kerbit-beside {
+	padding-block: var(--wp--preset--spacing--40) var(--wp--preset--spacing--60);
+}
+
+.kerbit-beside .wp-block-post-featured-image img {
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+}
+
+@media (min-width: 48.875rem) {
+	.kerbit-beside > :first-child:has(.wp-block-post-featured-image) {
+		position: sticky;
+		inset-block-start: calc(6rem + var(--wp-admin--admin-bar--position-offset, 0rem));
+	}
+}
+
+.kerbit-beside > :first-child:not(:has(*)) {
+	display: none;
+}

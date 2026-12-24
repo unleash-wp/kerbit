@@ -1,0 +1,17 @@
+.wp-block-details {
+	border-block: 1px solid var(--wp--preset--color--line);
+}
+
+.wp-block-details + .wp-block-details {
+	margin-block-start: 0;
+	border-block-start: 0;
+}
+
+.wp-block-details > summary {
+	font-weight: var(--wp--custom--text--strong);
+	cursor: pointer;
+}
+
+.wp-block-details > summary:hover {
+	color: var(--wp--preset--color--accent);
+}

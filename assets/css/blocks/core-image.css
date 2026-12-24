@@ -1,0 +1,42 @@
+.wp-block-image img,
+.wp-block-post-featured-image img {
+	border-radius: var(--wp--custom--radius--picture);
+}
+
+/* The frame of a picture is cut at its edge, so the focus ring lies on the picture. */
+:is(.wp-block-image, .wp-block-post-featured-image) :is(a, button):focus-visible {
+	outline-offset: -0.25rem;
+}
+
+.wp-block-image.is-style-rounded img {
+	border-radius: 100vw;
+}
+
+.wp-lightbox-overlay .scrim {
+	background-color: var(--wp--preset--color--smoke);
+	opacity: 0.95;
+}
+
+.wp-block-image.wp-lightbox-container .lightbox-trigger.lightbox-trigger {
+	width: 2.75rem;
+	height: 2.75rem;
+	min-height: 0;
+	color: var(--wp--preset--color--glow);
+	background-color: var(--wp--preset--color--smoke);
+	border-radius: var(--wp--custom--radius--round);
+}
+
+.wp-block-image.wp-lightbox-container {
+	overflow: clip;
+	border-radius: var(--wp--custom--radius--picture);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.wp-block-image.wp-lightbox-container img {
+		transition: scale var(--wp--custom--motion--slow) var(--wp--custom--motion--ease-out);
+	}
+
+	.wp-block-image.wp-lightbox-container:hover img {
+		scale: 1.06;
+	}
+}

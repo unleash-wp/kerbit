@@ -1,0 +1,96 @@
+/* The first thing on a page: a picture that fades into the ground, or only the title. */
+.wp-block-group.kerbit-opening {
+	padding-block: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
+}
+
+.kerbit-opening + :where(.kerbit-section:not(.has-background, [class*="is-style-section-"])) {
+	padding-block-start: 0;
+}
+
+/* A page that brings its own first heading does not need the title of the template. */
+main:has(.wp-block-post-content :is(.kerbit-hero, .kerbit-opening)) > .kerbit-opening {
+	display: none;
+}
+
+.kerbit-opening__picture {
+	margin-block-start: var(--wp--preset--spacing--40);
+}
+
+.is-style-fade.kerbit-hero {
+	--kerbit-picture: 26%;
+	--kerbit-mask: linear-gradient(rgb(0 0 0 / 15%), rgb(0 0 0 / 45%) 5rem, #000 9rem, #000 45%, transparent 90%);
+}
+
+.wp-block-cover.kerbit-hero > .wp-block-cover__image-background {
+	height: 20rem;
+}
+
+.wp-block-cover.is-style-fade.kerbit-hero {
+	padding-block: 17rem var(--wp--preset--spacing--50);
+}
+
+.kerbit-hero h1 {
+	max-width: 9ch;
+}
+
+.kerbit-hero p {
+	max-width: 30rem;
+}
+
+.wp-block-cover.kerbit-hero--short {
+	--kerbit-picture: 32%;
+}
+
+.kerbit-hero--short h1 {
+	max-width: 14ch;
+}
+
+@media (min-width: 64rem) {
+	.is-style-fade.kerbit-hero {
+		--kerbit-mask: linear-gradient(90deg, transparent 4%, rgb(0 0 0 / 40%) 24%, #000 46%), linear-gradient(rgb(0 0 0 / 15%), #000 10rem, #000 72%, transparent);
+	}
+
+	.wp-block-cover.kerbit-hero > .wp-block-cover__image-background {
+		height: 100%;
+	}
+
+	.wp-block-cover.is-style-fade.kerbit-hero {
+		padding-block-start: var(--wp--preset--spacing--60);
+	}
+
+	.wp-block-cover.is-style-fade.kerbit-hero--short {
+		padding-block-end: 3rem;
+	}
+}
+
+/* One moment of movement on the page: the heading rises, and the fire moves more slowly than the text. */
+@media (prefers-reduced-motion: no-preference) {
+	.kerbit-hero h1 {
+		animation: kerbit-rise calc(var(--wp--custom--motion--slow) * 2) var(--wp--custom--motion--ease-out) both;
+	}
+
+	@keyframes kerbit-rise {
+		from {
+			clip-path: inset(0 0 100%);
+			transform: translateY(2rem);
+		}
+
+		to {
+			clip-path: inset(-25%);
+		}
+	}
+
+	@supports (animation-timeline: scroll()) {
+		.kerbit-hero > .wp-block-cover__image-background {
+			animation: kerbit-drift linear both;
+			animation-timeline: scroll(root);
+			animation-range: 0 60vh;
+		}
+
+		@keyframes kerbit-drift {
+			to {
+				translate: 0 12%;
+			}
+		}
+	}
+}

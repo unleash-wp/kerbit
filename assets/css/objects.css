@@ -1,0 +1,174 @@
+/* ITCSS layer: objects. Layout without a look of its own. */
+.wp-block-group.kerbit-section {
+	margin-block: 0;
+}
+
+/* Zero specificity, so that a padding set in the editor always wins. */
+:where(.kerbit-section) {
+	padding-block: var(--wp--preset--spacing--60);
+}
+
+:where(.kerbit-section--tight) {
+	padding-block: var(--wp--preset--spacing--50);
+}
+
+.wp-block-post-content > .wp-block-cover.alignfull {
+	margin-block: 0;
+}
+
+/* A picture beside the text starts where the text starts and not at the edge of the window. */
+.is-layout-constrained > .alignleft {
+	margin-inline-start: max(0px, 50% - var(--wp--style--global--content-size) / 2);
+	margin-inline-end: 2rem;
+}
+
+.is-layout-constrained > .alignright {
+	margin-inline-start: 2rem;
+	margin-inline-end: max(0px, 50% - var(--wp--style--global--content-size) / 2);
+}
+
+.is-layout-constrained > :is(.alignwide, .alignfull, .wp-block-gallery, .wp-block-separator) {
+	clear: both;
+}
+
+/* A row that moves sideways. The browser draws the arrows where it can. */
+.is-style-slider {
+	--kerbit-edge: 0rem;
+	--kerbit-slide: 76vw;
+	anchor-name: --kerbit-slider;
+	overflow: auto clip;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x proximity;
+	scroll-padding-inline: var(--kerbit-edge);
+	scrollbar-width: thin;
+	scrollbar-color: var(--wp--preset--color--muted) transparent;
+}
+
+.is-style-slider.alignfull {
+	max-width: none;
+	--kerbit-edge: max(var(--wp--style--root--padding-left), 50vw - var(--wp--style--global--wide-size) / 2);
+	padding-inline: max(var(--wp--style--root--padding-left), 50% + var(--wp--style--root--padding-left) - var(--wp--style--global--wide-size) / 2);
+	scroll-padding-inline: max(var(--wp--style--root--padding-left), 50% - var(--wp--style--global--wide-size) / 2);
+}
+
+.is-style-slider:is(.wp-block-group, .wp-block-post-template) {
+	display: grid;
+	grid-template-columns: none;
+	grid-auto-columns: var(--kerbit-slide);
+	grid-auto-flow: column;
+	gap: var(--wp--preset--spacing--40);
+	align-items: start;
+	padding-block-end: 1.5rem;
+}
+
+/* The empty column beside a heading keeps room for the arrows. Below this width they do not stand there. */
+@media (max-width: 63.99rem) {
+	.wp-block-columns:has(+ .is-style-slider) > .wp-block-column:empty {
+		display: none;
+	}
+
+	.wp-block-columns:has(+ .is-style-slider) > .wp-block-column:has(+ :empty) {
+		flex-grow: 1;
+	}
+}
+
+/* On a small screen the arrows stand below the row, where they do not cover the text. */
+@media (max-width: 63.99rem) {
+	@supports selector(::scroll-button(*)) {
+		.is-style-slider:is(.wp-block-group, .wp-block-gallery, .wp-block-post-template) {
+			padding-block-end: 5rem;
+		}
+	}
+}
+
+.is-style-slider > * {
+	max-width: none;
+	margin: 0;
+	scroll-snap-align: start;
+}
+
+:has(> .is-style-slider) {
+	anchor-scope: --kerbit-slider;
+}
+
+@media (min-width: 43.75rem) {
+	.is-style-slider {
+		--kerbit-slide: 42vw;
+	}
+}
+
+@media (min-width: 64rem) {
+	.is-style-slider {
+		--kerbit-slide: min(28vw, 26rem);
+	}
+}
+
+.is-style-slider:focus-visible {
+	outline: 0.25rem solid var(--wp--preset--color--accent);
+	outline-offset: -0.25rem;
+}
+
+@supports selector(::scroll-button(*)) {
+	.is-style-slider {
+		scrollbar-width: none;
+	}
+
+	.is-style-slider::scroll-button(*) {
+		position: absolute;
+		position-anchor: --kerbit-slider;
+		bottom: calc(anchor(top) + var(--kerbit-lift, 2rem));
+		box-sizing: border-box;
+		width: 3.5rem;
+		height: 3.5rem;
+		padding: 0;
+		font-family: var(--wp--preset--font-family--body);
+		font-size: 1.75rem;
+		line-height: 1;
+		color: inherit;
+		cursor: pointer;
+		background-color: transparent;
+		border: 1px solid color-mix(in srgb, currentcolor 45%, transparent);
+		border-radius: var(--wp--custom--radius--round);
+	}
+
+	@media (max-width: 63.99rem) {
+		.is-style-slider::scroll-button(*) {
+			bottom: anchor(bottom);
+		}
+	}
+
+	.is-style-slider::scroll-button(inline-start) {
+		inset-inline-end: calc(anchor(end) + var(--kerbit-edge) + 4rem);
+		content: "‹" / var(--kerbit-previous, "");
+	}
+
+	.is-style-slider::scroll-button(inline-end) {
+		inset-inline-end: calc(anchor(end) + var(--kerbit-edge));
+		content: "›" / var(--kerbit-next, "");
+	}
+
+	.is-style-slider::scroll-button(*):is(:hover, :focus-visible) {
+		color: var(--wp--preset--color--base);
+		background-color: var(--wp--preset--color--accent);
+		border-color: var(--wp--preset--color--accent);
+	}
+
+	.is-style-slider::scroll-button(*):focus-visible {
+		outline: 0.25rem solid var(--wp--preset--color--accent);
+		outline-offset: 0.25rem;
+	}
+
+	.is-style-slider::scroll-button(*):disabled {
+		color: inherit;
+		cursor: default;
+		background-color: transparent;
+		border-color: currentcolor;
+		opacity: 0.35;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.is-style-slider {
+		scroll-behavior: smooth;
+	}
+}

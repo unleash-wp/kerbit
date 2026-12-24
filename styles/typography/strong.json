@@ -1,0 +1,98 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Strong headings",
+	"settings": {
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "Jost",
+					"fontFamily": "Jost, \"Jost Fallback\", \"Century Gothic\", sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Jost",
+							"fontWeight": "100 900",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/jost.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "display",
+					"name": "Platypi",
+					"fontFamily": "Platypi, \"Platypi Fallback\", Georgia, serif",
+					"fontFace": [
+						{
+							"fontFamily": "Platypi",
+							"fontWeight": "300 800",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/platypi.woff2"
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontWeight": "600",
+					"letterSpacing": "-0.03em"
+				}
+			},
+			"h4": {
+				"typography": {
+					"fontWeight": "600"
+				}
+			},
+			"h5": {
+				"typography": {
+					"fontWeight": "600"
+				}
+			},
+			"h6": {
+				"typography": {
+					"fontWeight": "600"
+				}
+			}
+		},
+		"blocks": {
+			"core/quote": {
+				"typography": {
+					"fontWeight": "600",
+					"letterSpacing": "-0.03em"
+				}
+			},
+			"core/pullquote": {
+				"typography": {
+					"fontWeight": "600",
+					"letterSpacing": "-0.03em"
+				}
+			},
+			"core/verse": {
+				"typography": {
+					"fontWeight": "600",
+					"letterSpacing": "-0.03em"
+				}
+			},
+			"core/paragraph": {
+				"variations": {
+					"figure": {
+						"typography": {
+							"fontWeight": "600",
+							"letterSpacing": "-0.03em"
+						}
+					}
+				}
+			}
+		}
+	}
+}

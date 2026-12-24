@@ -1,0 +1,18 @@
+.wp-block-social-links.is-style-plain {
+	gap: 0.5rem;
+	font-size: 2rem;
+}
+
+.wp-block-social-links.is-style-plain > .wp-social-link {
+	color: var(--wp--preset--color--accent);
+	background: none;
+}
+
+.wp-block-social-links.is-style-plain > .wp-social-link .wp-block-social-link-anchor {
+	padding: 0.5rem 0.5rem 0.5rem 0;
+}
+
+.wp-block-social-links.is-style-plain > .wp-social-link:hover {
+	color: var(--wp--preset--color--contrast);
+	transform: translateY(-0.25rem);
+}

@@ -1,0 +1,163 @@
+.kerbit-dish > * {
+	margin-block: 0;
+}
+
+.wp-block-group.kerbit-dish__line {
+	align-items: baseline;
+}
+
+/* The name breaks between words. Only a word that leaves no room for the price breaks inside. */
+.kerbit-dish__line > .wp-block-heading {
+	flex: 1;
+	max-width: calc(100% - 6.5rem);
+	word-break: normal;
+	overflow-wrap: break-word;
+}
+
+.kerbit-dish__price {
+	max-width: 55%;
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+
+.kerbit-dishes > .kerbit-dish + .kerbit-dish {
+	padding-block-start: var(--wp--preset--spacing--30);
+	border-block-start: 1px solid color-mix(in srgb, var(--wp--preset--color--line) 60%, transparent);
+}
+
+/* The sheet of the menu lies on the page. On a phone it takes the whole width. */
+.wp-block-group.kerbit-menu {
+	padding: var(--wp--preset--spacing--50) var(--wp--style--root--padding-left);
+}
+
+.kerbit-menu > .wp-block-columns {
+	padding-block: var(--wp--preset--spacing--50);
+	margin-block: 0;
+	border-block-start: 1px solid var(--wp--preset--color--line);
+}
+
+.kerbit-menu > .wp-block-columns:first-child {
+	padding-block-start: 0;
+	border-block-start: 0;
+}
+
+.kerbit-menu > .wp-block-columns:last-child {
+	padding-block-end: 0;
+}
+
+.kerbit-menu__links {
+	padding-block-end: var(--wp--preset--spacing--40);
+	margin-block: 0;
+}
+
+.kerbit-menu__links a {
+	display: inline-block;
+	padding-block: 0.5rem;
+	text-decoration: none;
+}
+
+.kerbit-menu__links a:hover {
+	color: var(--wp--preset--color--accent);
+}
+
+.kerbit-menu [id] {
+	scroll-margin-block-start: 1rem;
+}
+
+.kerbit-menu__picture {
+	height: 14rem;
+	margin: 0;
+	overflow: clip;
+	border-radius: var(--wp--custom--radius--picture);
+}
+
+.wp-block-image.kerbit-menu__picture img {
+	width: 100%;
+	height: 100%;
+	min-height: 100%;
+	object-fit: cover;
+}
+
+@media (max-width: 48.874rem) {
+	:where(.kerbit-section):has(> .kerbit-menu) {
+		padding-block: 0 var(--wp--preset--spacing--50);
+	}
+
+	.wp-block-group.kerbit-menu {
+		position: relative;
+		inset-inline-start: calc(-1 * var(--wp--style--root--padding-left));
+		width: calc(100% + 2 * var(--wp--style--root--padding-left));
+		max-width: none;
+	}
+}
+
+@media (min-width: 48.875rem) {
+	.kerbit-menu .wp-block-column:has(> .kerbit-menu__picture) {
+		display: grid;
+		grid-template-rows: auto minmax(18rem, 1fr);
+		align-self: stretch;
+	}
+
+	.kerbit-menu__picture {
+		position: relative;
+		height: auto;
+	}
+
+	.wp-block-image.kerbit-menu__picture img {
+		position: absolute;
+		inset: 0;
+	}
+}
+
+/* Dishes in a slider. Every second one stands lower. */
+.kerbit-slide {
+	position: relative;
+}
+
+.kerbit-slide .wp-block-image {
+	margin: 0 0 1rem;
+	overflow: clip;
+	border-radius: var(--wp--custom--radius--picture);
+}
+
+.kerbit-slide .wp-block-image img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+}
+
+.kerbit-slide a {
+	text-decoration: none;
+}
+
+.kerbit-slide a::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+}
+
+.kerbit-slide a:focus-visible {
+	outline: 0;
+}
+
+.kerbit-slide a:focus-visible::after {
+	outline: 0.25rem solid var(--wp--preset--color--accent);
+	outline-offset: -0.25rem;
+}
+
+@media (min-width: 64rem) {
+	.is-style-slider > .kerbit-slide:nth-child(even) {
+		margin-block-start: 4rem;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.kerbit-slide .wp-block-image img {
+		transition: scale var(--wp--custom--motion--slow) var(--wp--custom--motion--ease-out);
+	}
+
+	.kerbit-slide:is(:hover, :focus-within) .wp-block-image img {
+		scale: 1.06;
+	}
+}

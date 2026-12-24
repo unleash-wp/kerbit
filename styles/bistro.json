@@ -1,0 +1,146 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Bistro",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Background",
+					"color": "light-dark(#ffffff, #160c0e)"
+				},
+				{
+					"slug": "surface",
+					"name": "Raised background",
+					"color": "light-dark(#f1f0f1, #241417)"
+				},
+				{
+					"slug": "contrast",
+					"name": "Text",
+					"color": "light-dark(#1c1416, #f6ecee)"
+				},
+				{
+					"slug": "muted",
+					"name": "Quiet text",
+					"color": "light-dark(#5f5357, #bfa5aa)"
+				},
+				{
+					"slug": "accent",
+					"name": "Accent",
+					"color": "light-dark(#8c1c2f, #f0a7a0)"
+				},
+				{
+					"slug": "line",
+					"name": "Lines",
+					"color": "light-dark(#cfc8ca, #47292f)"
+				},
+				{
+					"slug": "paper",
+					"name": "Panel",
+					"color": "#3a0f18"
+				},
+				{
+					"slug": "ink",
+					"name": "Text on a panel",
+					"color": "#f8eef0"
+				},
+				{
+					"slug": "ink-muted",
+					"name": "Quiet text on a panel",
+					"color": "#d3b5bb"
+				},
+				{
+					"slug": "ink-accent",
+					"name": "Accent on a panel",
+					"color": "#f0a7a0"
+				},
+				{
+					"slug": "smoke",
+					"name": "Dark behind photos",
+					"color": "#12080a"
+				},
+				{
+					"slug": "glow",
+					"name": "Text on photos",
+					"color": "#faf1f2"
+				},
+				{
+					"slug": "ember",
+					"name": "Accent on photos",
+					"color": "#f0a7a0"
+				}
+			]
+		},
+		"typography": {
+			"fontSizes": [
+				{
+					"slug": "small",
+					"name": "Small",
+					"size": "1rem"
+				},
+				{
+					"slug": "medium",
+					"name": "Text",
+					"size": "1.25rem"
+				},
+				{
+					"slug": "name",
+					"name": "Name",
+					"size": "1.5rem"
+				},
+				{
+					"slug": "large",
+					"name": "Card",
+					"size": "clamp(1.5rem, 2vw, 1.75rem)"
+				},
+				{
+					"slug": "side",
+					"name": "Beside a picture",
+					"size": "clamp(1.75rem, 3vw, 2.5rem)"
+				},
+				{
+					"slug": "x-large",
+					"name": "Section",
+					"size": "clamp(2rem, 4vw, 3.5rem)"
+				},
+				{
+					"slug": "xx-large",
+					"name": "Page title",
+					"size": "clamp(2.75rem, 7vw, 6.5rem)"
+				}
+			]
+		},
+		"custom": {
+			"title": {
+				"weight": "700",
+				"tracking": "-0.04em",
+				"display": {
+					"line": "1"
+				},
+				"section": {
+					"line": "1.05"
+				},
+				"small": {
+					"weight": "700"
+				}
+			},
+			"button": {
+				"weight": "600"
+			}
+		}
+	},
+	"styles": {
+		"elements": {
+			"button": {
+				"border": {
+					"radius": "0"
+				},
+				"typography": {
+					"fontWeight": "600"
+				}
+			}
+		},
+		"css": ":root { color-scheme: light dark; }"
+	}
+}

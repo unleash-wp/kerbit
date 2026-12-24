@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Compact",
+	"settings": {
+		"typography": {
+			"fontSizes": [
+				{
+					"slug": "small",
+					"name": "Small",
+					"size": "1rem"
+				},
+				{
+					"slug": "medium",
+					"name": "Text",
+					"size": "1.125rem"
+				},
+				{
+					"slug": "name",
+					"name": "Name",
+					"size": "1.25rem"
+				},
+				{
+					"slug": "large",
+					"name": "Card",
+					"size": "clamp(1.25rem, 2vw, 1.5rem)"
+				},
+				{
+					"slug": "side",
+					"name": "Beside a picture",
+					"size": "clamp(1.5rem, 2.5vw, 2rem)"
+				},
+				{
+					"slug": "x-large",
+					"name": "Section",
+					"size": "clamp(1.75rem, 3vw, 2.5rem)"
+				},
+				{
+					"slug": "xx-large",
+					"name": "Page title",
+					"size": "clamp(2.25rem, 4.5vw, 4rem)"
+				}
+			]
+		}
+	},
+	"styles": {
+		"typography": {
+			"fontSize": "var:preset|font-size|medium"
+		}
+	}
+}

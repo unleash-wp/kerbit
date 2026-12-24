@@ -1,0 +1,10 @@
+.wp-block-footnotes {
+	padding-block-start: 1.5rem;
+	padding-inline-start: 1.5rem;
+	font-size: var(--wp--preset--font-size--small);
+	border-block-start: 1px solid var(--wp--preset--color--line);
+}
+
+.wp-block-footnotes li + li {
+	margin-block-start: 0.5rem;
+}

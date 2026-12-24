@@ -1,0 +1,18 @@
+.wp-block-site-title.is-style-leaf {
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+}
+
+.wp-block-site-title.is-style-leaf::before {
+	flex: none;
+	width: 1.5rem;
+	height: 2rem;
+	content: "";
+	background-color: var(--wp--preset--color--accent);
+	mask: url("../../icons/oak-leaf.svg") center / contain no-repeat;
+}
+
+.wp-block-site-logo + .wp-block-site-title.is-style-leaf::before {
+	content: none;
+}

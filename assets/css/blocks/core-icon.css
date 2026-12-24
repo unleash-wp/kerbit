@@ -1,0 +1,49 @@
+/* These styles draw a picture of the theme in the color of the icon. */
+.wp-block-icon[class*="is-style-"]:not(.is-style-default) {
+	position: relative;
+}
+
+.wp-block-icon[class*="is-style-"]:not(.is-style-default) svg {
+	background-color: currentcolor;
+	mask: var(--kerbit-icon) center / contain no-repeat;
+}
+
+.wp-block-icon[class*="is-style-"]:not(.is-style-default) svg > * {
+	visibility: hidden;
+}
+
+.wp-block-icon.is-style-flame {
+	--kerbit-icon: url("../../icons/oak-fire.svg");
+}
+
+.wp-block-icon.is-style-fish {
+	--kerbit-icon: url("../../icons/fish.svg");
+}
+
+.wp-block-icon.is-style-glass {
+	--kerbit-icon: url("../../icons/wine-glass.svg");
+}
+
+.wp-block-icon.is-style-cloche {
+	--kerbit-icon: url("../../icons/cloche.svg");
+}
+
+.wp-block-icon.is-style-candle {
+	--kerbit-icon: url("../../icons/candle.svg");
+}
+
+.wp-block-icon.is-style-cutlery {
+	--kerbit-icon: url("../../icons/cutlery.svg");
+}
+
+.wp-block-icon.is-style-bread {
+	--kerbit-icon: url("../../icons/bread.svg");
+}
+
+.wp-block-icon.is-style-herbs {
+	--kerbit-icon: url("../../icons/herbs.svg");
+}
+
+.wp-block-icon.is-style-leaf {
+	--kerbit-icon: url("../../icons/oak-leaf.svg");
+}

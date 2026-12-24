@@ -1,0 +1,47 @@
+.wp-block-table :is(td, th) {
+	padding-block: 0.75rem;
+	padding-inline: 0 1.5rem;
+	text-align: start;
+	border: 0;
+	border-block-end: 1px solid var(--wp--preset--color--line);
+}
+
+.wp-block-table thead {
+	border: 0;
+}
+
+.wp-block-table :is(td, th):last-child {
+	padding-inline-end: 0;
+}
+
+.wp-block-table tfoot {
+	font-weight: var(--wp--custom--text--strong);
+	border: 0;
+}
+
+.wp-block-table.is-style-stripes {
+	border: 0;
+}
+
+.wp-block-table.is-style-stripes :is(td, th) {
+	padding-inline: 1rem;
+	border-color: transparent;
+}
+
+.wp-block-table.is-style-stripes tbody tr:nth-child(odd) {
+	background-color: var(--wp--preset--color--surface);
+}
+
+.wp-block-table.is-style-hours :is(td, th) {
+	font-weight: inherit;
+	vertical-align: baseline;
+}
+
+.wp-block-table.is-style-hours td:last-child {
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+
+.wp-block-table.is-style-hours tr:last-child > * {
+	border-block-end: 0;
+}

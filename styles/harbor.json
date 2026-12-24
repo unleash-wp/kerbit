@@ -1,0 +1,123 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Harbor",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Background",
+					"color": "light-dark(#f3f7fa, #0b1828)"
+				},
+				{
+					"slug": "surface",
+					"name": "Raised background",
+					"color": "light-dark(#e1eaf1, #12253a)"
+				},
+				{
+					"slug": "contrast",
+					"name": "Text",
+					"color": "light-dark(#10243a, #e8f0f7)"
+				},
+				{
+					"slug": "muted",
+					"name": "Quiet text",
+					"color": "light-dark(#4a6076, #a3b8cb)"
+				},
+				{
+					"slug": "accent",
+					"name": "Accent",
+					"color": "light-dark(#8a4b1c, #eea574)"
+				},
+				{
+					"slug": "line",
+					"name": "Lines",
+					"color": "light-dark(#b7c8d6, #2a4159)"
+				},
+				{
+					"slug": "paper",
+					"name": "Panel",
+					"color": "#12304f"
+				},
+				{
+					"slug": "ink",
+					"name": "Text on a panel",
+					"color": "#e8f0f7"
+				},
+				{
+					"slug": "ink-muted",
+					"name": "Quiet text on a panel",
+					"color": "#a9bfd3"
+				},
+				{
+					"slug": "ink-accent",
+					"name": "Accent on a panel",
+					"color": "#eea574"
+				},
+				{
+					"slug": "smoke",
+					"name": "Dark behind photos",
+					"color": "#08131f"
+				},
+				{
+					"slug": "glow",
+					"name": "Text on photos",
+					"color": "#eef4f9"
+				},
+				{
+					"slug": "ember",
+					"name": "Accent on photos",
+					"color": "#eea574"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "Jost",
+					"fontFamily": "Jost, \"Jost Fallback\", \"Century Gothic\", sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Jost",
+							"fontWeight": "100 900",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/jost.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "display",
+					"name": "Charter",
+					"fontFamily": "Charter, \"Bitstream Charter\", \"Sitka Text\", Cambria, Georgia, serif"
+				}
+			]
+		},
+		"custom": {
+			"title": {
+				"weight": "400",
+				"tracking": "-0.01em"
+			},
+			"button": {
+				"radius": "2rem"
+			},
+			"radius": {
+				"picture": "1rem"
+			}
+		}
+	},
+	"styles": {
+		"elements": {
+			"button": {
+				"border": {
+					"radius": "2rem"
+				}
+			}
+		},
+		"css": ":root { color-scheme: light dark; }"
+	}
+}

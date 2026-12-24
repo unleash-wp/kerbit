@@ -1,0 +1,124 @@
+/* A list of links. On a wide screen the picture of the link stands beside the list. */
+.kerbit-courses {
+	position: relative;
+}
+
+.wp-block-group.kerbit-courses__item {
+	position: relative;
+	display: grid;
+	grid-template-columns: 5rem 1fr;
+	gap: 1.25rem;
+	align-items: center;
+	padding-block: 1rem;
+	margin-block: 0;
+	background:
+		linear-gradient(var(--wp--preset--color--accent) 0 0) 0 100% / 0 1px no-repeat,
+		linear-gradient(var(--wp--preset--color--line) 0 0) 0 100% / 100% 1px no-repeat;
+}
+
+.wp-block-group.kerbit-courses__item:is(:hover, :focus-within) {
+	background-size: 100% 1px;
+}
+
+.kerbit-courses__item > .wp-block-image {
+	margin: 0;
+	overflow: clip;
+	border-radius: var(--wp--custom--radius--picture);
+}
+
+.kerbit-courses__item > .wp-block-image img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+.kerbit-courses__item > .wp-block-heading {
+	margin: 0;
+}
+
+.kerbit-courses__item a {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 3rem;
+	text-decoration: none;
+}
+
+.kerbit-courses__item a::after {
+	flex: none;
+	width: 1.75rem;
+	height: 1.75rem;
+	margin-inline-end: 0.5rem;
+	content: "";
+	background-color: currentcolor;
+	mask: url("../../icons/chevron-right.svg") center / contain no-repeat;
+}
+
+.kerbit-courses__item a:dir(rtl)::after {
+	rotate: 180deg;
+}
+
+@media (min-width: 64rem) {
+	.wp-block-group.kerbit-courses {
+		display: grid;
+		align-content: center;
+		min-height: 44rem;
+		padding-inline-start: 50%;
+	}
+
+	.wp-block-group.kerbit-courses__item {
+		position: static;
+		display: block;
+		padding-block: 0;
+	}
+
+	.kerbit-courses__item > .wp-block-image {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 0;
+		width: 42%;
+		opacity: 0;
+	}
+
+	.kerbit-courses__item > .wp-block-image img {
+		height: 100%;
+		aspect-ratio: auto;
+	}
+
+	.kerbit-courses__item:first-child > .wp-block-image,
+	.kerbit-courses__item:is(:hover, :focus-within) > .wp-block-image {
+		opacity: 1;
+	}
+
+	.kerbit-courses__item:is(:hover, :focus-within) > .wp-block-image {
+		z-index: 1;
+	}
+
+	.kerbit-courses__item a {
+		padding-block: 1.5rem;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-group.kerbit-courses__item {
+		transition: background-size var(--wp--custom--motion--sweep) var(--wp--custom--motion--ease);
+	}
+
+	.kerbit-courses__item > .wp-block-image {
+		transition: opacity var(--wp--custom--motion--slow) var(--wp--custom--motion--ease);
+	}
+
+	.kerbit-courses__item a::after {
+		transition: translate var(--wp--custom--motion--fast) var(--wp--custom--motion--ease-out);
+	}
+
+	.kerbit-courses__item a:hover::after {
+		translate: 0.5rem 0;
+	}
+
+	.kerbit-courses__item a:dir(rtl):hover::after {
+		translate: -0.5rem 0;
+	}
+}

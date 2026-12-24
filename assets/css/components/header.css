@@ -1,0 +1,207 @@
+/* The template part is the parent, so it has to be the sticky element. */
+.wp-block-template-part:has(> .kerbit-header) {
+	position: sticky;
+	inset-block-start: var(--wp-admin--admin-bar--position-offset, 0rem);
+	z-index: 100;
+}
+
+.kerbit-header__inner {
+	box-sizing: border-box;
+	min-height: 5rem;
+	padding-block: 0.25rem;
+}
+
+/* A long name of the site breaks into lines, so that the menu always keeps its place. */
+.kerbit-header__inner > .wp-block-group {
+	min-width: 0;
+}
+
+.kerbit-header .wp-block-site-title {
+	overflow-wrap: anywhere;
+}
+
+.kerbit-header__nav {
+	flex: none;
+}
+
+.kerbit-header .kerbit-header__action .wp-block-button > .wp-block-button__link {
+	min-height: 2.5rem;
+	padding: 0.25rem 1.5rem;
+}
+
+/* The bar lies on the picture and gets its ground as soon as the page moves. Without a picture at the top it keeps the ground. */
+.wp-block-template-part:has(> .kerbit-header--over):has(+ main > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background), + main > .wp-block-post-content > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background)) {
+	--kerbit-ground: transparent;
+	position: absolute;
+	inset-inline: 0;
+}
+
+.wp-block-group.kerbit-header--over {
+	background-color: var(--kerbit-ground, var(--wp--preset--color--smoke));
+}
+
+@supports (animation-timeline: scroll()) {
+	.wp-block-template-part:has(> .kerbit-header--over):has(+ main > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background), + main > .wp-block-post-content > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background)) {
+		position: sticky;
+		height: 0;
+	}
+
+	.wp-block-group.kerbit-header--over {
+		animation: kerbit-ground linear both;
+		animation-timeline: scroll(root);
+		animation-range: 0rem 4rem;
+	}
+
+	.kerbit-header:not(.kerbit-header--over) {
+		animation: kerbit-lift linear both;
+		animation-timeline: scroll(root);
+		animation-range: 0rem 4rem;
+	}
+
+	@keyframes kerbit-ground {
+		to {
+			background-color: var(--wp--preset--color--smoke);
+			box-shadow: var(--wp--preset--shadow--header);
+		}
+	}
+
+	@keyframes kerbit-lift {
+		to {
+			box-shadow: var(--wp--preset--shadow--header);
+		}
+	}
+}
+
+/* The menu for small screens is a sheet at the side. */
+.kerbit-header__nav .wp-block-navigation__responsive-container.is-menu-open {
+	inset-inline-start: auto;
+	width: min(26rem, 88vw);
+	overflow: hidden auto;
+	color: var(--wp--preset--color--contrast);
+	background-color: var(--wp--preset--color--base);
+	box-shadow: 0 0 0 100vw color-mix(in srgb, var(--wp--preset--color--smoke) 65%, transparent);
+}
+
+.wp-block-group.kerbit-overlay {
+	box-sizing: border-box;
+	min-height: 100dvh;
+	padding: 1rem var(--wp--style--root--padding-left) var(--wp--preset--spacing--40);
+}
+
+.kerbit-overlay .wp-block-navigation-overlay-close {
+	margin-inline-end: -0.5rem;
+}
+
+.kerbit-overlay :is(.wp-block-navigation__container, .wp-block-page-list) {
+	gap: 0;
+	align-items: stretch;
+	width: 100%;
+}
+
+.kerbit-overlay .wp-block-navigation .wp-block-navigation-item {
+	flex-flow: row wrap;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+}
+
+.kerbit-overlay .wp-block-navigation .wp-block-navigation-item__content {
+	padding-block: 0.75rem;
+	font-family: var(--wp--custom--title--font);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: var(--wp--custom--title--weight);
+}
+
+.kerbit-overlay .wp-block-navigation .wp-block-navigation__submenu-icon {
+	display: none;
+}
+
+.kerbit-overlay .wp-block-navigation .has-child .wp-block-navigation__submenu-container {
+	position: static;
+	width: 100%;
+	height: auto;
+	padding: 0 0 0.75rem;
+	overflow: visible;
+	visibility: visible;
+	background: none;
+	box-shadow: none;
+	opacity: 1;
+}
+
+.kerbit-overlay .wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding: 0.5rem 0;
+	font-family: inherit;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: inherit;
+	color: var(--wp--preset--color--muted);
+}
+
+.kerbit-overlay__end {
+	padding-block-start: var(--wp--preset--spacing--40);
+	border-block-start: 1px solid var(--wp--preset--color--line);
+}
+
+/* Core opens the row at 600 pixels. The row needs more room next to the button. */
+@media (max-width: 63.99rem) {
+	.kerbit-header .kerbit-header__nav .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: grid;
+	}
+
+	.kerbit-header .kerbit-header__nav .wp-block-navigation__responsive-container:not(.hidden-by-default, .is-menu-open) {
+		display: none;
+	}
+
+	.kerbit-header__nav {
+		order: 1;
+		margin-inline-end: -0.5rem;
+	}
+
+	.wp-block-buttons.kerbit-header__action {
+		margin-inline-start: auto;
+	}
+}
+
+@media (max-width: 43.74rem) {
+	.wp-block-buttons.kerbit-header__action {
+		display: none;
+	}
+}
+
+@media (min-width: 64rem) {
+	.wp-block-group.kerbit-header__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+	}
+
+	.kerbit-header__inner > :last-child {
+		justify-self: end;
+	}
+
+	.wp-block-group.kerbit-header__inner--centered {
+		grid-template-columns: 1fr;
+		gap: 0.5rem;
+		justify-items: center;
+		padding-block: 1.5rem 1rem;
+	}
+
+	.kerbit-header__inner--centered > :last-child {
+		justify-self: center;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.kerbit-header__nav .wp-block-navigation__responsive-container.is-menu-open {
+		--kerbit-closed: inset(0 0 0 100%);
+		animation: kerbit-sheet var(--wp--custom--motion--base) var(--wp--custom--motion--ease-out);
+	}
+
+	.kerbit-header__nav .wp-block-navigation__responsive-container.is-menu-open:dir(rtl) {
+		--kerbit-closed: inset(0 100% 0 0);
+	}
+
+	@keyframes kerbit-sheet {
+		from {
+			clip-path: var(--kerbit-closed);
+		}
+	}
+}

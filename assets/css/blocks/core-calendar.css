@@ -1,0 +1,43 @@
+.wp-block-calendar table:not(.has-text-color),
+.wp-block-calendar caption {
+	color: inherit;
+}
+
+.wp-block-calendar caption {
+	padding-block-end: 1rem;
+	font-family: var(--wp--custom--title--font);
+	font-size: var(--wp--preset--font-size--name);
+	font-weight: var(--wp--custom--title--weight);
+	text-align: start;
+}
+
+.wp-block-calendar table:not(.has-background) :is(th, td) {
+	padding: 0.5rem;
+	background: transparent;
+	border: 0;
+	border-block-end: 1px solid var(--wp--preset--color--line);
+}
+
+.wp-block-calendar th {
+	font-weight: var(--wp--custom--text--strong);
+}
+
+.wp-block-calendar td a {
+	font-weight: var(--wp--custom--text--strong);
+}
+
+.wp-block-calendar #today {
+	color: var(--wp--preset--color--base);
+	background: var(--wp--preset--color--accent);
+}
+
+.wp-block-calendar #today a {
+	color: inherit;
+}
+
+.wp-calendar-nav {
+	display: flex;
+	justify-content: space-between;
+	margin-block-start: 1rem;
+	font-size: var(--wp--preset--font-size--small);
+}

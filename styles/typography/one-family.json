@@ -1,0 +1,67 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Jost for everything",
+	"settings": {
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "Jost",
+					"fontFamily": "Jost, \"Jost Fallback\", \"Century Gothic\", sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Jost",
+							"fontWeight": "100 900",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/jost.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "display",
+					"name": "Jost",
+					"fontFamily": "Jost, \"Jost Fallback\", \"Century Gothic\", sans-serif"
+				}
+			]
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontWeight": "400"
+				}
+			}
+		},
+		"blocks": {
+			"core/quote": {
+				"typography": {
+					"fontWeight": "400"
+				}
+			},
+			"core/pullquote": {
+				"typography": {
+					"fontWeight": "400"
+				}
+			},
+			"core/verse": {
+				"typography": {
+					"fontWeight": "400"
+				}
+			},
+			"core/paragraph": {
+				"variations": {
+					"figure": {
+						"typography": {
+							"fontWeight": "400"
+						}
+					}
+				}
+			}
+		}
+	}
+}

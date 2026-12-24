@@ -1,0 +1,45 @@
+/* ITCSS layer: generic. Page level rules without a class of the theme. */
+@font-face {
+	font-family: "Platypi Fallback";
+	src: local("Georgia");
+	size-adjust: 109%;
+}
+
+@font-face {
+	font-family: "Jost Fallback";
+	src: local("Arial"), local("Roboto");
+	size-adjust: 95%;
+}
+
+html {
+	scroll-padding-block-start: calc(6rem + var(--wp-admin--admin-bar--height, 0rem));
+}
+
+html:has(.kerbit-header__inner--centered, .is-style-section-accent + .kerbit-header) {
+	scroll-padding-block-start: calc(10rem + var(--wp-admin--admin-bar--height, 0rem));
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	accent-color: var(--wp--preset--color--accent);
+}
+
+main {
+	overflow-x: clip;
+}
+
+:where(.wp-site-blocks) > *,
+main > * {
+	margin-block: 0;
+}
+
+::selection {
+	color: var(--wp--preset--color--smoke);
+	background-color: var(--wp--preset--color--ember);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
