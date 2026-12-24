@@ -118,6 +118,6 @@
 				}
 			}
 		},
-		"css": ":root { color-scheme: light dark; }"
+		"css": ":root { color-scheme: light dark; --kerbit-scheme: light dark; }"
 	}
 }

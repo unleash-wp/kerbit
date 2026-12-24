@@ -7,9 +7,33 @@
 	border-block-start: 1px solid var(--wp--preset--color--line);
 }
 
+/* The row of the answer grows from nothing to its full height. Core hides a closed answer with the attribute. */
+.wp-block-accordion-item {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+}
+
+.wp-block-accordion-item:has(> .wp-block-accordion-panel[hidden]) {
+	grid-template-rows: auto 0fr;
+}
+
+.wp-block-accordion-item > .wp-block-accordion-panel {
+	min-height: 0;
+	overflow: clip;
+}
+
+.wp-block-accordion-item > .wp-block-accordion-panel[hidden] {
+	opacity: 0;
+}
+
 .wp-block-accordion-heading .wp-block-accordion-heading__toggle {
 	gap: 1.5rem;
-	padding-block: 1.5rem;
+	box-sizing: border-box;
+	width: calc(100% + 2 * 0.75rem);
+	padding: 1.5rem 0.75rem;
+	margin-inline: -0.75rem;
 	overflow: visible;
 }
 
@@ -27,8 +51,8 @@
 }
 
 .wp-block-accordion-heading__toggle:focus-visible {
-	outline: 0.25rem solid var(--wp--preset--color--accent);
-	outline-offset: 0.25rem;
+	outline: 2px solid currentcolor;
+	outline-offset: -0.25rem;
 }
 
 /* The plus sign of the block is text. An arrow takes its place. */
@@ -68,14 +92,15 @@
 		transition: transform var(--wp--custom--motion--base) var(--wp--custom--motion--ease);
 	}
 
-	.wp-block-accordion-item.is-open > .wp-block-accordion-panel {
-		animation: kerbit-answer var(--wp--custom--motion--base) var(--wp--custom--motion--ease-out);
+	.wp-block-accordion-item {
+		transition: grid-template-rows var(--wp--custom--motion--base) var(--wp--custom--motion--ease);
 	}
 
-	@keyframes kerbit-answer {
-		from {
-			clip-path: inset(0 0 100%);
-			opacity: 0;
-		}
+	.wp-block-accordion-item > .wp-block-accordion-panel {
+		transition: opacity var(--wp--custom--motion--fast) var(--wp--custom--motion--ease), content-visibility var(--wp--custom--motion--base) allow-discrete;
+	}
+
+	.wp-block-accordion-heading__toggle {
+		transition: color var(--wp--custom--motion--fast) var(--wp--custom--motion--ease);
 	}
 }

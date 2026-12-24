@@ -1,0 +1,76 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.0/theme.json",
+	"version": 3,
+	"title": "Graphite",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Background",
+					"color": "#131517"
+				},
+				{
+					"slug": "surface",
+					"name": "Raised background",
+					"color": "#212528"
+				},
+				{
+					"slug": "contrast",
+					"name": "Text",
+					"color": "#eef0f1"
+				},
+				{
+					"slug": "muted",
+					"name": "Quiet text",
+					"color": "#adb4b9"
+				},
+				{
+					"slug": "accent",
+					"name": "Accent",
+					"color": "#ff9d73"
+				},
+				{
+					"slug": "line",
+					"name": "Lines",
+					"color": "#3b4145"
+				},
+				{
+					"slug": "paper",
+					"name": "Panel",
+					"color": "#2a2f33"
+				},
+				{
+					"slug": "ink",
+					"name": "Text on a panel",
+					"color": "#eef0f1"
+				},
+				{
+					"slug": "ink-muted",
+					"name": "Quiet text on a panel",
+					"color": "#b8bfc4"
+				},
+				{
+					"slug": "ink-accent",
+					"name": "Accent on a panel",
+					"color": "#ff9d73"
+				},
+				{
+					"slug": "smoke",
+					"name": "Dark behind photos",
+					"color": "#0c0e0f"
+				},
+				{
+					"slug": "glow",
+					"name": "Text on photos",
+					"color": "#f5f6f7"
+				},
+				{
+					"slug": "ember",
+					"name": "Accent on photos",
+					"color": "#ff9d73"
+				}
+			]
+		}
+	}
+}

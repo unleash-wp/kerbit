@@ -11,7 +11,7 @@
  */
 
 ?>
-<!-- wp:group {"align":"full","className":"kerbit-header","backgroundColor":"base","layout":{"type":"constrained"}} -->
+<!-- wp:group {"align":"full","className":"kerbit-header","style":{"position":{"type":"sticky","top":"0px"}},"backgroundColor":"base","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull kerbit-header has-base-background-color has-background"><!-- wp:group {"align":"wide","className":"kerbit-header__inner kerbit-header__inner\u002d\u002dcentered","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide kerbit-header__inner kerbit-header__inner--centered"><!-- wp:group {"style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group"><!-- wp:site-logo {"width":48} /-->
@@ -19,6 +19,10 @@
 <!-- wp:site-title {"level":0,"className":"is-style-leaf"} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:navigation {"overlay":"navigation-overlay","className":"kerbit-header__nav","style":{"spacing":{"blockGap":"2rem"}},"layout":{"type":"flex","justifyContent":"center","flexWrap":"wrap"},"ariaLabel":"<?php esc_attr_e( 'Main menu', 'kerbit' ); ?>"} /--></div>
+<!-- wp:navigation {"overlay":"navigation-overlay","className":"kerbit-header__nav","style":{"spacing":{"blockGap":"clamp(1rem, 2vw, 2rem)"}},"layout":{"type":"flex","justifyContent":"center","flexWrap":"wrap"},"ariaLabel":"<?php esc_attr_e( 'Main menu', 'kerbit' ); ?>"} /-->
+
+<!-- wp:group {"className":"kerbit-header__end","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group kerbit-header__end"><!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'kerbit' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search this site', 'kerbit' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'kerbit' ); ?>","buttonPosition":"button-only","buttonUseIcon":true,"className":"kerbit-header__search"} /--></div>
+<!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

@@ -53,6 +53,33 @@ function kerbit_enqueue_styles() {
 add_action( 'wp_enqueue_scripts', 'kerbit_enqueue_styles' );
 
 /**
+ * Loads the scripts for the movement of the page. Everything can be used without them.
+ */
+function kerbit_enqueue_scripts() {
+	$version = wp_get_theme( get_template() )->get( 'Version' );
+
+	foreach ( array( 'header', 'reveal', 'masonry', 'search', 'toc' ) as $name ) {
+		wp_enqueue_script(
+			"kerbit-$name",
+			get_theme_file_uri( "assets/js/$name.js" ),
+			array(),
+			$version,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+	}
+
+	$words = array(
+		'close' => __( 'Close search', 'kerbit' ),
+		'send'  => __( 'Search', 'kerbit' ),
+	);
+	wp_add_inline_script( 'kerbit-search', 'const kerbitSearch = ' . wp_json_encode( $words ) . ';', 'before' );
+}
+add_action( 'wp_enqueue_scripts', 'kerbit_enqueue_scripts' );
+
+/**
  * Loads each stylesheet only together with the block it belongs to.
  */
 function kerbit_block_styles() {
@@ -75,7 +102,7 @@ function kerbit_block_styles() {
 		'core/file'                 => array( 'blocks/core-file' ),
 		'core/footnotes'            => array( 'blocks/core-footnotes' ),
 		'core/gallery'              => array( 'blocks/core-gallery', 'blocks/core-media' ),
-		'core/group'                => array( 'components/header', 'components/footer', 'components/opening', 'components/features', 'components/people', 'components/courses', 'components/dish', 'components/post' ),
+		'core/group'                => array( 'components/header', 'components/footer', 'components/opening', 'components/features', 'components/people', 'components/courses', 'components/dish', 'components/post', 'components/sidebar', 'components/article' ),
 		'core/icon'                 => array( 'blocks/core-icon' ),
 		'core/image'                => array( 'blocks/core-image', 'blocks/core-media' ),
 		'core/latest-comments'      => array( 'blocks/core-lists' ),
@@ -104,6 +131,7 @@ function kerbit_block_styles() {
 		'core/site-title'           => array( 'blocks/core-site-title' ),
 		'core/social-links'         => array( 'blocks/core-social-links' ),
 		'core/table'                => array( 'blocks/core-media', 'blocks/core-table' ),
+		'core/terms-query'          => array( 'components/topics' ),
 		'core/tabs'                 => array( 'blocks/core-tabs' ),
 		'core/tag-cloud'            => array( 'blocks/core-tag-cloud' ),
 		'core/verse'                => array( 'blocks/core-text' ),
@@ -150,6 +178,7 @@ function kerbit_register_block_styles() {
 			'leaf'    => __( 'Oak leaf', 'kerbit' ),
 		),
 		'core/post-template' => array(
+			'masonry' => __( 'Masonry', 'kerbit' ),
 			'journal' => __( 'First post large', 'kerbit' ),
 			'rows'    => __( 'Rows', 'kerbit' ),
 			'slider'  => __( 'Slider', 'kerbit' ),
@@ -182,3 +211,22 @@ function kerbit_pattern_categories() {
 	register_block_pattern_category( 'kerbit-sections', array( 'label' => __( 'Kerbit sections', 'kerbit' ) ) );
 }
 add_action( 'init', 'kerbit_pattern_categories' );
+
+/**
+ * Names every search after its label. A page with two of them stays clear in a screen reader.
+ *
+ * @param string $content The rendered search block.
+ * @param array  $block   The parsed block.
+ * @return string
+ */
+function kerbit_name_search( $content, $block ) {
+	$form  = new WP_HTML_Tag_Processor( $content );
+	$label = $block['attrs']['label'] ?? __( 'Search', 'kerbit' );
+	if ( '' === $label || ! $form->next_tag( 'form' ) || null !== $form->get_attribute( 'aria-label' ) ) {
+		return $content;
+	}
+	// Labels are stored escaped, and the processor escapes again.
+	$form->set_attribute( 'aria-label', html_entity_decode( wp_strip_all_tags( $label ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	return $form->get_updated_html();
+}
+add_filter( 'render_block_core/search', 'kerbit_name_search', 10, 2 );

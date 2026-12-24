@@ -11,12 +11,25 @@
 	size-adjust: 95%;
 }
 
+@font-face {
+	font-family: "Instrument Sans Fallback";
+	src: local("Arial"), local("Roboto");
+	size-adjust: 102%;
+}
+
 html {
-	scroll-padding-block-start: calc(6rem + var(--wp-admin--admin-bar--height, 0rem));
+	scroll-padding-block-start: var(--kerbit-jump);
+
+	--kerbit-jump: calc(6rem + var(--wp-admin--admin-bar--height, 0rem));
 }
 
 html:has(.kerbit-header__inner--centered, .is-style-section-accent + .kerbit-header) {
-	scroll-padding-block-start: calc(10rem + var(--wp-admin--admin-bar--height, 0rem));
+	--kerbit-jump: calc(10rem + var(--wp-admin--admin-bar--height, 0rem));
+}
+
+/* A header that scrolls away covers nothing. */
+html:not(:has(.kerbit-header.is-position-sticky)) {
+	--kerbit-jump: calc(1rem + var(--wp-admin--admin-bar--height, 0rem));
 }
 
 body {
@@ -41,5 +54,17 @@ main > * {
 @media (prefers-reduced-motion: no-preference) {
 	html {
 		scroll-behavior: smooth;
+	}
+}
+
+/* The text cursor in the search of the header would pull the page up by the same distance. */
+html:has(.kerbit-header__search :focus) {
+	--kerbit-jump: 0rem;
+}
+
+/* The toolbar of WordPress stays in view from this width on. Below it scrolls away with the page. */
+@media (min-width: 601px) {
+	html {
+		--kerbit-bar: var(--wp-admin--admin-bar--height, 0rem);
 	}
 }

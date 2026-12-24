@@ -2,7 +2,7 @@
 /**
  * Title: Menu page
  * Slug: kerbit/page-menu
- * Categories: kerbit-pages, page
+ * Categories: kerbit-pages
  * Description: Opening, the whole menu with prices and a line for guests of the same day.
  * Block Types: core/post-content
  * Post Types: page

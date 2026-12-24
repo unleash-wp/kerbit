@@ -22,17 +22,29 @@
 
 <!-- wp:group {"className":"kerbit-overlay__end","layout":{"type":"default"}} -->
 <div class="wp-block-group kerbit-overlay__end"><!-- wp:group {"style":{"spacing":{"blockGap":"0.5rem"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:paragraph -->
+<div class="wp-block-group"><!-- wp:group {"style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"core/map-marker","style":{"dimensions":{"width":"1.5rem"}}} /-->
+
+<!-- wp:paragraph -->
 <p><?php esc_html_e( 'Example Street 12', 'kerbit' ); ?><br><?php esc_html_e( '1070 Vienna', 'kerbit' ); ?></p>
-<!-- /wp:paragraph -->
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"core/mobile","style":{"dimensions":{"width":"1.5rem"}}} /-->
 
 <!-- wp:paragraph -->
 <p><a href="tel:+431000000"><?php esc_html_e( '+43 1 000 00 00', 'kerbit' ); ?></a></p>
-<!-- /wp:paragraph -->
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<div class="wp-block-group"><!-- wp:icon {"icon":"core/envelope","style":{"dimensions":{"width":"1.5rem"}}} /-->
 
 <!-- wp:paragraph -->
 <p><a href="mailto:hello@example.com"><?php esc_html_e( 'hello@example.com', 'kerbit' ); ?></a></p>
 <!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
 
 <!-- wp:buttons {"style":{"spacing":{"blockGap":"1rem"}}} -->

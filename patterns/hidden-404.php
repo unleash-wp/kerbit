@@ -19,7 +19,7 @@
 <p><?php esc_html_e( 'The page may have moved, or the address has a typo. Search for it or start again on the home page.', 'kerbit' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'kerbit' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Enter a word', 'kerbit' ); ?>","width":30,"widthUnit":"rem","buttonText":"<?php esc_attr_e( 'Search', 'kerbit' ); ?>"} /-->
+<!-- wp:search {"label":"<?php esc_attr_e( 'Search this site', 'kerbit' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Enter a word', 'kerbit' ); ?>","width":30,"widthUnit":"rem","buttonText":"<?php esc_attr_e( 'Search', 'kerbit' ); ?>"} /-->
 
 <!-- wp:buttons {"style":{"spacing":{"blockGap":"1rem"}}} -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->

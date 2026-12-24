@@ -19,7 +19,13 @@
 	color: var(--wp--preset--color--contrast);
 	background-color: color-mix(in srgb, var(--wp--preset--color--surface) 50%, var(--wp--preset--color--base));
 	border: 0;
+	border-radius: var(--wp--custom--radius--field);
 	box-shadow: 0 1.5rem 4rem color-mix(in srgb, var(--wp--preset--color--smoke) 45%, transparent);
+}
+
+/* The rows get the ground of the menu from WordPress and would stick out of its round corners. */
+.wp-block-navigation .has-child .wp-block-navigation__submenu-container > .wp-block-navigation-item {
+	background-color: transparent;
 }
 
 .wp-block-navigation .has-child .wp-block-navigation__submenu-container .wp-block-navigation-item__content {

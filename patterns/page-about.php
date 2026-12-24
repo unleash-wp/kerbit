@@ -2,7 +2,7 @@
 /**
  * Title: Page about the house
  * Slug: kerbit/page-about
- * Categories: kerbit-pages, page
+ * Categories: kerbit-pages
  * Description: Opening, a story, pictures of an evening, the room, a quote and questions.
  * Block Types: core/post-content
  * Post Types: page

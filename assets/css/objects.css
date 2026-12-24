@@ -16,6 +16,25 @@
 	margin-block: 0;
 }
 
+/* On a phone, and in the phone view of the editor, everything in a grid stands in one column. */
+@media (max-width: 37.49rem) {
+	.wp-block-group.kerbit-section .wp-block-group.is-layout-grid:not(.is-style-slider) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.wp-block-group.kerbit-section .wp-block-group.is-layout-grid:not(.is-style-slider) > * {
+		grid-row: auto;
+		grid-column: auto;
+	}
+}
+
+/* Three columns would leave a hole beside the last tile. */
+@media (min-width: 37.5rem) and (max-width: 75rem) {
+	.wp-block-group.kerbit-tiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
 /* A picture beside the text starts where the text starts and not at the edge of the window. */
 .is-layout-constrained > .alignleft {
 	margin-inline-start: max(0px, 50% - var(--wp--style--global--content-size) / 2);
@@ -171,4 +190,44 @@
 	.is-style-slider {
 		scroll-behavior: smooth;
 	}
+}
+
+/* The script sets these classes only on what is still below the window. */
+@media screen and (prefers-reduced-motion: no-preference) {
+	.kerbit-reveal:not(.is-coming) {
+		opacity: 0;
+		translate: 0 1.5rem;
+	}
+
+	.kerbit-reveal.is-coming {
+		transition: opacity var(--wp--custom--motion--slow) var(--wp--custom--motion--ease-out) calc(var(--kerbit-step, 0) * var(--wp--custom--motion--slow) / 10), translate var(--wp--custom--motion--slow) var(--wp--custom--motion--ease-out) calc(var(--kerbit-step, 0) * var(--wp--custom--motion--slow) / 10);
+	}
+}
+
+.wp-block-group.is-layout-flex > .wp-block-icon {
+	flex: none;
+}
+
+/* Style variations with "layout" and "radius" in their settings: colored sections become rounded panels and the header floats. */
+:is(main, .wp-block-post-content) > .alignfull:is([class*="is-style-section-"], .has-background, .wp-block-cover),
+.wp-block-group.kerbit-footer {
+	clip-path: var(--wp--custom--layout--panel);
+}
+
+.wp-block-group.kerbit-footer {
+	margin-block-end: var(--wp--custom--layout--inset);
+}
+
+.wp-block-template-part:has(> .kerbit-header) {
+	padding-block-start: var(--wp--custom--layout--inset);
+}
+
+.wp-block-group.kerbit-header {
+	padding-inline: calc(var(--wp--style--root--padding-left) - var(--wp--custom--layout--inset)) calc(var(--wp--style--root--padding-right) - var(--wp--custom--layout--inset));
+	margin-inline: var(--wp--custom--layout--inset);
+	border-radius: var(--wp--custom--radius--bar);
+}
+
+:where(.wp-block-group[class*="is-style-section-"]:not(.alignfull)) {
+	border-radius: var(--wp--custom--radius--picture);
 }

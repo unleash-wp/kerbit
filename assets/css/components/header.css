@@ -1,8 +1,38 @@
-/* The template part is the parent, so it has to be the sticky element. */
+/* Core gives the button of the lightbox the layer 100, the bar lies above. */
 .wp-block-template-part:has(> .kerbit-header) {
+	position: relative;
+	z-index: 1000;
+}
+
+/* "Position" in the settings of the block decides. Core sticks a block to its parent only, which is as low as the bar itself, so the template part follows. */
+.wp-block-template-part:has(> .kerbit-header.is-position-sticky) {
 	position: sticky;
-	inset-block-start: var(--wp-admin--admin-bar--position-offset, 0rem);
-	z-index: 100;
+	inset-block-start: var(--kerbit-bar, 0rem);
+}
+
+/* The bar is always in view. Without this the browser scrolls up when a field in it gets the focus. */
+.kerbit-header :is(a, button, input) {
+	scroll-margin-block-start: calc(-1 * var(--kerbit-jump));
+}
+
+/* A layer of its own from the start, or Chrome can leave remains of the page below the bar. "will-change: translate" would hold the open sheet inside the bar. */
+.wp-block-template-part:has(> .kerbit-header) > * {
+	will-change: opacity;
+}
+
+/* The menu, the search and the keyboard keep the bar in its place. A moved bar would also move the open sheet. */
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-template-part:has(> .kerbit-header) > * {
+		transition: translate var(--wp--custom--motion--base) var(--wp--custom--motion--ease);
+	}
+
+	.wp-block-template-part:has(> .kerbit-header.is-position-sticky).is-away:not(:has(:focus-visible, .is-menu-open, [aria-expanded="true"])) > * {
+		translate: 0 calc(var(--kerbit-out, -100%) - 2rem);
+	}
+
+	.wp-block-template-part:has(> .kerbit-header):has(.is-menu-open) > * {
+		transition: none;
+	}
 }
 
 .kerbit-header__inner {
@@ -12,7 +42,7 @@
 }
 
 /* A long name of the site breaks into lines, so that the menu always keeps its place. */
-.kerbit-header__inner > .wp-block-group {
+.kerbit-header__inner > .wp-block-group:first-child {
 	min-width: 0;
 }
 
@@ -37,22 +67,48 @@
 }
 
 .wp-block-group.kerbit-header--over {
+	--wp--preset--color--base: var(--kerbit-bar-base, var(--wp--preset--color--smoke));
+	--wp--preset--color--contrast: var(--kerbit-bar-contrast, var(--wp--preset--color--glow));
+	--wp--preset--color--muted: var(--kerbit-bar-muted, var(--wp--preset--color--glow));
+	--wp--preset--color--accent: var(--kerbit-bar-accent, var(--wp--preset--color--ember));
+	--wp--preset--color--surface: var(--kerbit-bar-surface, var(--wp--preset--color--smoke));
+	color: var(--wp--preset--color--contrast);
+	color-scheme: var(--kerbit-bar-scheme, dark);
 	background-color: var(--kerbit-ground, var(--wp--preset--color--smoke));
 }
 
+/* Submenus and the sheet do not lie on the picture, so they have the colors of the page. */
+.kerbit-header--over :is(.wp-block-navigation__submenu-container, .wp-block-navigation__responsive-container.is-menu-open) {
+	--wp--preset--color--base: var(--wp--custom--page--base);
+	--wp--preset--color--contrast: var(--wp--custom--page--contrast);
+	--wp--preset--color--muted: var(--wp--custom--page--muted);
+	--wp--preset--color--accent: var(--wp--custom--page--accent);
+	--wp--preset--color--surface: var(--wp--custom--page--surface);
+	--wp--preset--color--line: var(--wp--custom--page--line);
+	color-scheme: var(--kerbit-scheme, dark);
+}
+
 @supports (animation-timeline: scroll()) {
-	.wp-block-template-part:has(> .kerbit-header--over):has(+ main > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background), + main > .wp-block-post-content > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background)) {
+	.wp-block-template-part:has(> .kerbit-header--over.is-position-sticky):has(+ main > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background), + main > .wp-block-post-content > .wp-block-cover:first-child > :is(.wp-block-cover__image-background, .wp-block-cover__video-background)) {
 		position: sticky;
 		height: 0;
-	}
-
-	.wp-block-group.kerbit-header--over {
 		animation: kerbit-ground linear both;
 		animation-timeline: scroll(root);
 		animation-range: 0rem 4rem;
 	}
 
-	.kerbit-header:not(.kerbit-header--over) {
+	/* The colors change at one point of the way, the header fades between them. */
+	@media (prefers-reduced-motion: no-preference) {
+		.wp-block-group.kerbit-header--over {
+			transition: translate var(--wp--custom--motion--base) var(--wp--custom--motion--ease), color var(--wp--custom--motion--fast) var(--wp--custom--motion--ease), background-color var(--wp--custom--motion--fast) var(--wp--custom--motion--ease), box-shadow var(--wp--custom--motion--fast) var(--wp--custom--motion--ease);
+		}
+	}
+
+	.wp-block-group.kerbit-header--over {
+		box-shadow: var(--kerbit-bar-shadow, none);
+	}
+
+	.kerbit-header.is-position-sticky:not(.kerbit-header--over) {
 		animation: kerbit-lift linear both;
 		animation-timeline: scroll(root);
 		animation-range: 0rem 4rem;
@@ -60,8 +116,14 @@
 
 	@keyframes kerbit-ground {
 		to {
-			background-color: var(--wp--preset--color--smoke);
-			box-shadow: var(--wp--preset--shadow--header);
+			--kerbit-ground: var(--wp--custom--page--base);
+			--kerbit-bar-scheme: var(--kerbit-scheme, dark);
+			--kerbit-bar-shadow: var(--wp--preset--shadow--header);
+			--kerbit-bar-base: var(--wp--custom--page--base);
+			--kerbit-bar-contrast: var(--wp--custom--page--contrast);
+			--kerbit-bar-muted: var(--wp--custom--page--muted);
+			--kerbit-bar-accent: var(--wp--custom--page--accent);
+			--kerbit-bar-surface: var(--wp--custom--page--surface);
 		}
 	}
 
@@ -74,6 +136,7 @@
 
 /* The menu for small screens is a sheet at the side. */
 .kerbit-header__nav .wp-block-navigation__responsive-container.is-menu-open {
+	inset-block-start: var(--kerbit-bar, 0rem);
 	inset-inline-start: auto;
 	width: min(26rem, 88vw);
 	overflow: hidden auto;
@@ -84,8 +147,15 @@
 
 .wp-block-group.kerbit-overlay {
 	box-sizing: border-box;
-	min-height: 100dvh;
+	min-height: calc(100dvh - var(--kerbit-bar, 0rem));
 	padding: 1rem var(--wp--style--root--padding-left) var(--wp--preset--spacing--40);
+}
+
+/* On phones the toolbar of WordPress is part of the page and lies over the top of the sheet. */
+@media (max-width: 600px) {
+	.admin-bar .wp-block-group.kerbit-overlay {
+		padding-block-start: calc(1rem + var(--wp-admin--admin-bar--height, 0rem));
+	}
 }
 
 .kerbit-overlay .wp-block-navigation-overlay-close {
@@ -112,10 +182,6 @@
 	font-weight: var(--wp--custom--title--weight);
 }
 
-.kerbit-overlay .wp-block-navigation .wp-block-navigation__submenu-icon {
-	display: none;
-}
-
 .kerbit-overlay .wp-block-navigation .has-child .wp-block-navigation__submenu-container {
 	position: static;
 	width: 100%;
@@ -128,12 +194,77 @@
 	opacity: 1;
 }
 
-.kerbit-overlay .wp-block-navigation .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+.kerbit-overlay .wp-block-navigation .has-child .wp-block-navigation__submenu-container .wp-block-navigation-item .wp-block-navigation-item__content {
 	padding: 0.5rem 0;
 	font-family: inherit;
 	font-size: var(--wp--preset--font-size--small);
 	font-weight: inherit;
 	color: var(--wp--preset--color--muted);
+}
+
+.kerbit-overlay .wp-block-navigation .wp-block-navigation-item .wp-block-navigation-item__content {
+	width: 100%;
+	text-align: start;
+}
+
+/* With a button beside it a submenu folds open. Without one it is always there. */
+.kerbit-overlay .wp-block-navigation .has-child:has(> [aria-expanded]) {
+	display: grid;
+	grid-template-rows: auto 0fr;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-content: start;
+	align-items: center;
+}
+
+.kerbit-overlay .wp-block-navigation .has-child:has(> [aria-expanded="true"]) {
+	grid-template-rows: auto 1fr;
+}
+
+.kerbit-overlay .wp-block-navigation :is(.wp-block-navigation__container, .wp-block-page-list) .has-child:not(.open-always) > [aria-expanded] ~ .wp-block-navigation__submenu-container {
+	grid-column: 1 / -1;
+	align-self: stretch;
+	min-width: 0;
+	min-height: 0;
+	padding: 0;
+	overflow: clip;
+	visibility: hidden;
+	opacity: 0;
+}
+
+.kerbit-overlay .wp-block-navigation :is(.wp-block-navigation__container, .wp-block-page-list) .has-child:not(.open-always) > [aria-expanded="true"] ~ .wp-block-navigation__submenu-container {
+	visibility: visible;
+	opacity: 1;
+}
+
+.kerbit-overlay .wp-block-navigation [aria-expanded] ~ .wp-block-navigation__submenu-container > :last-child {
+	padding-block-end: 0.75rem;
+}
+
+.kerbit-overlay .wp-block-navigation .has-child > .wp-block-navigation__submenu-icon {
+	display: grid;
+	place-items: center end;
+	width: 3rem;
+	height: 3rem;
+	margin: 0;
+}
+
+.kerbit-overlay .wp-block-navigation .has-child > .wp-block-navigation__submenu-icon svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+.kerbit-overlay .wp-block-navigation .has-child > .wp-block-navigation__submenu-icon:focus-visible {
+	outline-offset: -0.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.kerbit-overlay .wp-block-navigation .has-child {
+		transition: grid-template-rows var(--wp--custom--motion--base) var(--wp--custom--motion--ease-out);
+	}
+
+	.kerbit-overlay .wp-block-navigation :is(.wp-block-navigation__container, .wp-block-page-list) .has-child > [aria-expanded] ~ .wp-block-navigation__submenu-container {
+		transition: opacity var(--wp--custom--motion--fast) var(--wp--custom--motion--ease), visibility var(--wp--custom--motion--base);
+	}
 }
 
 .kerbit-overlay__end {
@@ -156,7 +287,7 @@
 		margin-inline-end: -0.5rem;
 	}
 
-	.wp-block-buttons.kerbit-header__action {
+	.wp-block-group.kerbit-header__end {
 		margin-inline-start: auto;
 	}
 }
@@ -178,30 +309,421 @@
 	}
 
 	.wp-block-group.kerbit-header__inner--centered {
-		grid-template-columns: 1fr;
+		grid-template-columns: 1fr auto 1fr;
 		gap: 0.5rem;
 		justify-items: center;
 		padding-block: 1.5rem 1rem;
+
+		--kerbit-drop: calc(100% + 1rem);
+	}
+
+	.kerbit-header__inner--centered > :first-child {
+		grid-column: 2;
+	}
+
+	.kerbit-header__inner--centered > .kerbit-header__nav {
+		grid-row: 2;
+		grid-column: 1 / -1;
 	}
 
 	.kerbit-header__inner--centered > :last-child {
-		justify-self: center;
+		grid-row: 1;
+		grid-column: 3;
+	}
+}
+
+.kerbit-header__nav:dir(rtl) {
+	--kerbit-way: -1;
+}
+
+/* A transition instead of an animation, so the sheet can turn around halfway. */
+@media (prefers-reduced-motion: no-preference) {
+	.kerbit-header__nav .wp-block-navigation__responsive-container.is-menu-open {
+		translate: 0 0;
+		transition: translate var(--wp--custom--motion--base) var(--wp--custom--motion--ease-out), box-shadow var(--wp--custom--motion--base) var(--wp--custom--motion--ease-out);
+		animation: none;
+	}
+
+	@starting-style {
+		.kerbit-header__nav .wp-block-navigation__responsive-container.is-menu-open {
+			translate: calc(100% * var(--kerbit-way, 1)) 0;
+		}
+	}
+}
+
+/* Core drops the open class at once. The header remembers it a little longer, and meanwhile the sheet keeps every value and slides out. */
+@media (prefers-reduced-motion: no-preference) {
+	.kerbit-header__inner {
+		transition: --kerbit-sheet var(--wp--custom--motion--base) step-end allow-discrete;
+	}
+
+	.kerbit-header__inner:has(> .kerbit-header__nav > .is-menu-open) {
+		--kerbit-sheet: open;
+
+		transition: none;
+	}
+
+	@container style(--kerbit-sheet: open) {
+		.kerbit-header .wp-block-navigation.kerbit-header__nav > .wp-block-navigation__responsive-container:not(.is-menu-open) {
+			box-shadow: 0 0 0 100vw transparent;
+			translate: calc(100% * var(--kerbit-way, 1)) 0;
+		}
+
+		.kerbit-header .wp-block-navigation.kerbit-header__nav > .wp-block-navigation__responsive-container:not(.is-menu-open),
+		.kerbit-header .wp-block-navigation.kerbit-header__nav > .wp-block-navigation__responsive-container:not(.is-menu-open) * {
+			transition: all var(--wp--custom--motion--base) step-end allow-discrete, translate var(--wp--custom--motion--base) var(--wp--custom--motion--ease), box-shadow var(--wp--custom--motion--base) var(--wp--custom--motion--ease);
+		}
+
+		/* What the open sheet hides must not flash up while it leaves. */
+		.kerbit-header .wp-block-navigation.kerbit-header__nav > .wp-block-navigation__responsive-container:not(.is-menu-open, .disable-default-overlay) .wp-block-navigation__submenu-icon,
+		.kerbit-header .wp-block-navigation.kerbit-header__nav > .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__responsive-container-content:has(> .wp-block-navigation__overlay-container) > :not(.wp-block-navigation__overlay-container) {
+			display: none;
+		}
+	}
+}
+
+/* Submenus of the row. Core shows them at once, here they fade and glide. */
+@media (min-width: 64rem) {
+	.kerbit-header__nav > :not(.is-menu-open) .has-child > .wp-block-navigation__submenu-container {
+		width: auto;
+		height: auto;
+		overflow: visible;
+	}
+
+	.kerbit-header__nav > :not(.is-menu-open) :is(.wp-block-navigation__container, .wp-block-page-list) > .has-child > .wp-block-navigation__submenu-container {
+		inset-block-start: var(--kerbit-drop, calc(50% + 2.5rem)); /* From the middle of the row to the lower edge of the header. */
+		min-width: 13rem;
+	}
+
+	/* The pointer crosses the gap to the submenu without closing it. */
+	.kerbit-header__nav > :not(.is-menu-open) :is(.wp-block-navigation__container, .wp-block-page-list) > .has-child:hover::after {
+		position: absolute;
+		inset: 100% 0 auto;
+		height: 2rem;
+		content: "";
+	}
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+	/* Not in the sheet, or its submenus would jump while it closes. */
+	.kerbit-header__nav > :not(.is-menu-open) .has-child:not(.kerbit-overlay *) > .wp-block-navigation__submenu-container {
+		translate: 0 -0.5rem;
+		transition: opacity var(--wp--custom--motion--fast) var(--wp--custom--motion--ease), translate var(--wp--custom--motion--fast) var(--wp--custom--motion--ease), visibility var(--wp--custom--motion--fast);
+	}
+
+	.kerbit-header__nav > :not(.is-menu-open) .has-child:not(.kerbit-overlay *):is(:hover, :has(> [aria-expanded="true"])) > .wp-block-navigation__submenu-container {
+		translate: 0 0;
+	}
+
+	.kerbit-header__nav .wp-block-navigation__submenu-icon svg {
+		transition: transform var(--wp--custom--motion--fast) var(--wp--custom--motion--ease-out);
+	}
+}
+
+/* The entries of the sheet follow each other. */
+@media (prefers-reduced-motion: no-preference) {
+	.kerbit-header__nav > .is-menu-open :is(.wp-block-navigation__container, .wp-block-page-list) > .wp-block-navigation-item {
+		transition: opacity var(--wp--custom--motion--base) var(--wp--custom--motion--ease) var(--kerbit-turn, 0.3s), translate var(--wp--custom--motion--base) var(--wp--custom--motion--ease-out) var(--kerbit-turn, 0.3s), grid-template-rows var(--wp--custom--motion--base) var(--wp--custom--motion--ease-out);
+	}
+
+	.kerbit-header__nav > .is-menu-open :is(.wp-block-navigation__container, .wp-block-page-list) > .wp-block-navigation-item:nth-child(1) {
+		--kerbit-turn: 0.05s;
+	}
+
+	.kerbit-header__nav > .is-menu-open :is(.wp-block-navigation__container, .wp-block-page-list) > .wp-block-navigation-item:nth-child(2) {
+		--kerbit-turn: 0.10s;
+	}
+
+	.kerbit-header__nav > .is-menu-open :is(.wp-block-navigation__container, .wp-block-page-list) > .wp-block-navigation-item:nth-child(3) {
+		--kerbit-turn: 0.15s;
+	}
+
+	.kerbit-header__nav > .is-menu-open :is(.wp-block-navigation__container, .wp-block-page-list) > .wp-block-navigation-item:nth-child(4) {
+		--kerbit-turn: 0.20s;
+	}
+
+	.kerbit-header__nav > .is-menu-open :is(.wp-block-navigation__container, .wp-block-page-list) > .wp-block-navigation-item:nth-child(5) {
+		--kerbit-turn: 0.25s;
+	}
+
+	@starting-style {
+		.kerbit-header__nav > .is-menu-open :is(.wp-block-navigation__container, .wp-block-page-list) > .wp-block-navigation-item {
+			opacity: 0;
+			translate: calc(1.5rem * var(--kerbit-way, 1)) 0;
+		}
+	}
+}
+
+/* The open search has one word for "send" and a cross where the magnifier was. Below the wide layout it takes the whole bar. */
+.kerbit-header__inner {
+	position: relative;
+}
+
+.kerbit-header .kerbit-header__search {
+	flex: none;
+	overflow: visible;
+}
+
+.kerbit-header .kerbit-header__search .wp-block-search__inside-wrapper {
+	gap: 0;
+	width: 2.75rem;
+	height: 2.75rem;
+	overflow: visible;
+}
+
+.kerbit-header .kerbit-header__search .wp-block-search__input {
+	position: absolute;
+	inset-block: 0;
+	inset-inline: 0 3.25rem;
+	z-index: 1;
+	box-sizing: border-box;
+	width: var(--kerbit-field, auto);
+	height: 2.75rem;
+	min-height: 0;
+	padding: 0;
+	padding-inline: 1rem 8rem;
+	margin-block: auto;
+	font-size: max(1rem, var(--wp--preset--font-size--small));
+	background-color: var(--kerbit-field-ground, var(--wp--preset--color--base));
+	border: 1px solid color-mix(in srgb, currentcolor 60%, transparent);
+	clip-path: inset(0);
+	text-overflow: ellipsis;
+	appearance: none;
+}
+
+.kerbit-header--over .kerbit-header__search {
+	--kerbit-field-ground: var(--wp--preset--color--base);
+}
+
+.kerbit-header .kerbit-header__search .wp-block-search__input:focus-visible {
+	border-color: var(--wp--preset--color--accent);
+	outline: 1px solid var(--wp--preset--color--accent);
+	outline-offset: -2px;
+}
+
+.kerbit-header .kerbit-header__search .wp-block-search__input::-webkit-search-cancel-button {
+	display: none;
+}
+
+/* The closed field keeps its size and is only cut off, or its text would jump. WordPress sets all three to zero with !important. */
+.kerbit-header .kerbit-header__search.wp-block-search__searchfield-hidden .wp-block-search__input {
+	width: var(--kerbit-field, auto) !important;
+	padding-inline: 1rem 8rem !important;
+	border-width: 1px !important;
+	pointer-events: none;
+	clip-path: inset(0 0 0 100%);
+	opacity: 0;
+}
+
+.kerbit-header .kerbit-header__search.wp-block-search__searchfield-hidden .wp-block-search__input:dir(rtl) {
+	clip-path: inset(0 100% 0 0);
+}
+
+.kerbit-header .kerbit-header__search :is(.wp-block-search__button.wp-element-button, .kerbit-header__close) {
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	min-width: 0;
+	height: 2.75rem;
+	min-height: 0;
+	padding: 0;
+	color: inherit;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+.kerbit-header .kerbit-header__search .kerbit-header__close {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	margin-block: auto;
+}
+
+.kerbit-header__close::before,
+.kerbit-header__close::after {
+	grid-area: 1 / 1;
+	width: 1.25rem;
+	content: "";
+	border-block-start: 2px solid currentcolor;
+	rotate: 45deg;
+}
+
+.kerbit-header__close::after {
+	rotate: -45deg;
+}
+
+.kerbit-header .kerbit-header__search:is(.wp-block-search__searchfield-hidden:not(.is-closing), :not(:has(.kerbit-header__send))) .kerbit-header__close,
+.kerbit-header__search.wp-block-search__searchfield-hidden:not(.is-closing) .kerbit-header__send {
+	display: none;
+}
+
+/* The script adds the word. As long as it is missing, the magnifier stays. */
+.kerbit-header .kerbit-header__search:is(:not(.wp-block-search__searchfield-hidden), .is-closing) .wp-block-search__button.wp-element-button:has(.kerbit-header__send) {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 3.25rem;
+	width: auto;
+	max-width: 7.5rem;
+	padding-inline: 1.25rem;
+	margin-block: auto;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--base);
+	white-space: nowrap;
+	background-color: var(--wp--preset--color--accent);
+}
+
+.kerbit-header__search:is(:not(.wp-block-search__searchfield-hidden), .is-closing) .wp-block-search__button:has(.kerbit-header__send) svg {
+	display: none;
+}
+
+.kerbit-header .kerbit-header__search:is(:not(.wp-block-search__searchfield-hidden), .is-closing) .wp-block-search__button.wp-element-button:has(.kerbit-header__send):hover {
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+
+.kerbit-header .kerbit-header__search :is(.wp-block-search__button.wp-element-button, .kerbit-header__close):focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: -4px;
+}
+
+.kerbit-header .kerbit-header__search .kerbit-header__close:hover,
+.kerbit-header .kerbit-header__search.wp-block-search__searchfield-hidden .wp-block-search__button.wp-element-button:hover {
+	color: var(--wp--preset--color--accent);
+	opacity: 1;
+	scale: 1.2;
+}
+
+.kerbit-header__inner:has(.kerbit-header__search[data-wp-interactive]:not(.wp-block-search__searchfield-hidden)) > :is(.wp-block-group:first-child, .kerbit-header__nav),
+.kerbit-header__inner:has(.kerbit-header__search[data-wp-interactive]:not(.wp-block-search__searchfield-hidden)) .kerbit-header__end > .wp-block-buttons {
+	visibility: hidden;
+	opacity: 0;
+}
+
+@media (min-width: 64rem) {
+	.kerbit-header .kerbit-header__search {
+		--kerbit-field: 26rem;
+
+		position: relative;
+	}
+
+	.kerbit-header .kerbit-header__search .wp-block-search__input {
+		inset-inline-start: auto;
+	}
+
+	.kerbit-header__inner:not(.kerbit-header__inner--centered):has(.kerbit-header__search[data-wp-interactive]:not(.wp-block-search__searchfield-hidden)) > .wp-block-group:first-child,
+	.kerbit-header__inner.kerbit-header__inner--centered:has(.kerbit-header__search[data-wp-interactive]:not(.wp-block-search__searchfield-hidden)) > .kerbit-header__nav,
+	.kerbit-header__inner:has(.kerbit-header__search[data-wp-interactive]:not(.wp-block-search__searchfield-hidden)) .kerbit-header__end > .wp-block-buttons {
+		visibility: visible;
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kerbit-header .kerbit-header__search .wp-block-search__input {
+		transition: none;
 	}
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.kerbit-header__nav .wp-block-navigation__responsive-container.is-menu-open {
-		--kerbit-closed: inset(0 0 0 100%);
-		animation: kerbit-sheet var(--wp--custom--motion--base) var(--wp--custom--motion--ease-out);
+	.kerbit-header .kerbit-header__search .wp-block-search__input {
+		transition: clip-path var(--wp--custom--motion--base) var(--wp--custom--motion--ease), opacity var(--wp--custom--motion--base) var(--wp--custom--motion--ease), border-color var(--wp--custom--motion--fast) var(--wp--custom--motion--ease);
 	}
 
-	.kerbit-header__nav .wp-block-navigation__responsive-container.is-menu-open:dir(rtl) {
-		--kerbit-closed: inset(0 100% 0 0);
+	.kerbit-header__inner > :is(.wp-block-group:first-child, .kerbit-header__nav),
+	.kerbit-header__end > .wp-block-buttons {
+		transition: opacity var(--wp--custom--motion--fast) var(--wp--custom--motion--ease), visibility var(--wp--custom--motion--fast);
 	}
 
-	@keyframes kerbit-sheet {
+	/* The word and the cross come and go with the field. The script keeps them until the field is closed. */
+	.kerbit-header .kerbit-header__search .wp-block-search__button.wp-element-button,
+	.kerbit-header .kerbit-header__search:not(.wp-block-search__searchfield-hidden) :is(.wp-block-search__button.wp-element-button, .kerbit-header__close) {
+		animation: kerbit-search-in var(--wp--custom--motion--fast) var(--wp--custom--motion--ease);
+	}
+
+	/* Each state has its own name, or the browser would not start again. On a fresh page the magnifier is simply there. */
+	.kerbit-header .kerbit-header__search.wp-block-search__searchfield-hidden:not(.is-closing) .wp-block-search__button.wp-element-button {
+		animation-name: none;
+	}
+
+	.kerbit-header .kerbit-header__search.was-closed.wp-block-search__searchfield-hidden:not(.is-closing) .wp-block-search__button.wp-element-button {
+		animation-name: kerbit-search-back;
+	}
+
+	.kerbit-header .kerbit-header__search.is-closing :is(.wp-block-search__button.wp-element-button, .kerbit-header__close) {
+		pointer-events: none;
+		animation: kerbit-search-out var(--wp--custom--motion--fast) var(--wp--custom--motion--ease) both;
+	}
+
+	@keyframes kerbit-search-in {
 		from {
-			clip-path: var(--kerbit-closed);
+			opacity: 0;
 		}
+	}
+
+	@keyframes kerbit-search-back {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes kerbit-search-out {
+		to {
+			opacity: 0;
+		}
+	}
+
+	.kerbit-header .kerbit-header__search :is(.wp-block-search__button.wp-element-button, .kerbit-header__close) {
+		transition: color var(--wp--custom--motion--fast) var(--wp--custom--motion--ease), scale var(--wp--custom--motion--fast) var(--wp--custom--motion--ease);
+	}
+}
+
+/* From seven entries on the row needs more room, or it breaks into two lines. */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+	.kerbit-header__inner:not(.kerbit-header__inner--centered):has(.kerbit-header__nav :is(.wp-block-navigation__container, .wp-block-page-list) > .wp-block-navigation-item:nth-child(7)) {
+		grid-template-columns: 1fr auto auto;
+	}
+
+	.kerbit-header__inner:not(.kerbit-header__inner--centered):has(.kerbit-header__nav :is(.wp-block-navigation__container, .wp-block-page-list) > .wp-block-navigation-item:nth-child(7)) > .wp-block-navigation.kerbit-header__nav {
+		order: 1;
+	}
+
+	.kerbit-header__inner:not(.kerbit-header__inner--centered):has(.kerbit-header__nav :is(.wp-block-navigation__container, .wp-block-page-list) > .wp-block-navigation-item:nth-child(7)) > .wp-block-navigation.kerbit-header__nav .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: grid;
+	}
+
+	.kerbit-header__inner:not(.kerbit-header__inner--centered):has(.kerbit-header__nav :is(.wp-block-navigation__container, .wp-block-page-list) > .wp-block-navigation-item:nth-child(7)) > .wp-block-navigation.kerbit-header__nav > .wp-block-navigation__responsive-container:not(.hidden-by-default, .is-menu-open) {
+		display: none;
+	}
+}
+
+/* Without JavaScript the menu button and the magnifier do nothing. All links stand in rows instead. */
+@media (scripting: none) {
+	.kerbit-header .kerbit-header__search,
+	.kerbit-header .kerbit-header__nav .wp-block-navigation__responsive-container-open {
+		display: none !important;
+	}
+
+	.kerbit-header .kerbit-header__nav > .wp-block-navigation__responsive-container {
+		position: static;
+		display: block !important;
+	}
+
+	.kerbit-header .kerbit-header__nav :is(.wp-block-navigation__container, .wp-block-page-list) {
+		flex-wrap: wrap !important;
+		max-width: 100%;
+	}
+}
+
+@media (scripting: none) and (max-width: 84.99rem) {
+	.kerbit-header .kerbit-header__inner.wp-block-group {
+		display: flex;
+		flex-wrap: wrap;
+	}
+
+	.kerbit-header .kerbit-header__inner > .kerbit-header__nav {
+		order: 3;
+		width: 100%;
 	}
 }

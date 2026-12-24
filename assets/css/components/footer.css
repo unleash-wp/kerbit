@@ -30,10 +30,6 @@
 	color: var(--wp--preset--color--accent);
 }
 
-.kerbit-footer__main a:not(:hover, .wp-block-navigation-item__content) {
-	text-decoration-color: transparent;
-}
-
 .kerbit-footer__end {
 	padding-block-start: var(--wp--preset--spacing--30);
 	color: var(--wp--preset--color--muted);

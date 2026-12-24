@@ -29,10 +29,6 @@
 	border: 1px solid var(--wp--preset--color--line);
 }
 
-.wp-block-post-terms.is-style-tags a:hover {
-	border-color: currentcolor;
-}
-
 .wp-block-group.kerbit-after {
 	padding-block: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
 }
@@ -74,7 +70,7 @@
 @media (min-width: 48.875rem) {
 	.kerbit-beside > :first-child:has(.wp-block-post-featured-image) {
 		position: sticky;
-		inset-block-start: calc(6rem + var(--wp-admin--admin-bar--position-offset, 0rem));
+		inset-block-start: calc(6rem + var(--kerbit-bar, 0rem));
 	}
 }
 

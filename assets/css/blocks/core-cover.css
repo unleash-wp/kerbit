@@ -14,7 +14,7 @@
 
 /* A line of text is hard to read on a light plate, so this button brings its own ground. */
 :is(.wp-block-cover:has(> :is(.wp-block-cover__image-background, .wp-block-cover__video-background)), .kerbit-header--over) .is-style-outline > .wp-block-button__link:not(.has-background) {
-	background-color: color-mix(in srgb, var(--wp--preset--color--smoke) 70%, transparent);
+	background-color: color-mix(in srgb, var(--wp--preset--color--base) 70%, transparent);
 }
 
 .wp-block-cover.alignfull {

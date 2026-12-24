@@ -22,6 +22,11 @@
 	line-height: var(--wp--custom--title--display--line);
 }
 
+:where(mark) {
+	color: inherit;
+	background-color: color-mix(in srgb, var(--wp--preset--color--accent) 30%, transparent);
+}
+
 /* Plain HTML from the classic editor and from comments. */
 :where(pre) {
 	overflow-wrap: anywhere;
@@ -63,9 +68,21 @@
 	padding: 0.75rem 1rem;
 	font: inherit;
 	color: inherit;
-	background: transparent;
-	border: 1px solid var(--wp--preset--color--muted);
-	border-radius: 0;
+	background: var(--wp--preset--color--surface);
+	border: 1px solid color-mix(in srgb, currentcolor 60%, transparent);
+	border-radius: var(--wp--custom--radius--field);
+}
+
+/* A field shows the focus on its own edge. A second frame around it would be too much. */
+:where(input:not([type="submit"], [type="checkbox"], [type="radio"]), textarea, select):focus-visible {
+	border-color: var(--wp--preset--color--accent);
+	outline: 1px solid var(--wp--preset--color--accent);
+	outline-offset: 0;
+}
+
+:where(input, textarea)::placeholder {
+	color: var(--wp--preset--color--muted);
+	opacity: 1;
 }
 
 /* The second color rises from the foot of the button. */
@@ -123,5 +140,83 @@
 	.is-layout-constrained > :is(.alignleft, .alignright) {
 		float: none;
 		margin-inline: 0;
+	}
+}
+
+/* Tags in a frame fill like the buttons do. */
+:is(.wp-block-post-terms.is-style-tags, .wp-block-tag-cloud.is-style-outline) a {
+	background-image: linear-gradient(var(--wp--preset--color--contrast) 0 0);
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 100% 0;
+}
+
+:is(.wp-block-post-terms.is-style-tags, .wp-block-tag-cloud.is-style-outline) a:is(:hover, :focus-visible) {
+	color: var(--wp--preset--color--base);
+	text-decoration: none;
+	background-size: 100% 100%;
+	border-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:is(.wp-block-post-terms.is-style-tags, .wp-block-tag-cloud.is-style-outline) a {
+		transition: background-size var(--wp--custom--motion--base) var(--wp--custom--motion--ease), color var(--wp--custom--motion--fast) var(--wp--custom--motion--ease), border-color var(--wp--custom--motion--fast) var(--wp--custom--motion--ease);
+	}
+
+	.wp-block-tag-cloud:not(.is-style-outline) a {
+		transition: text-decoration-color var(--wp--custom--motion--fast) var(--wp--custom--motion--ease);
+	}
+
+	:where(input, textarea, select) {
+		transition: border-color var(--wp--custom--motion--fast) var(--wp--custom--motion--ease);
+	}
+}
+
+/* The line under a link is drawn again from the start when the pointer arrives. */
+:is(p, li, dd, td, cite, figcaption, .wp-block-post-title, .wp-block-post-date, .wp-block-post-terms, .wp-block-post-author-name, .wp-block-term-name, .wp-block-read-more, .kerbit-neighbors .wp-block-post-navigation-link) > a:not([class*="wp-element-button"], [class*="wp-block-navigation"], [class*="wp-block-social"], [class*="page-numbers"], .kerbit-toc *, .is-style-row *, .wp-block-tag-cloud *, .is-style-tags *, :has(img)),
+a:is(.wp-block-read-more, .wp-block-post-excerpt__more-link) {
+	text-decoration-line: none;
+	background-image: linear-gradient(currentcolor 0 0), linear-gradient(var(--kerbit-link-line, color-mix(in srgb, currentcolor 45%, transparent)) 0 0);
+	background-repeat: no-repeat;
+	background-position: var(--kerbit-link-from, 0%) 100%, 0 100%;
+	background-size: 0 1px, 100% 1px;
+}
+
+:dir(rtl) {
+	--kerbit-link-from: 100%;
+}
+
+:is(p, li, dd, td, cite, figcaption, .wp-block-post-title, .wp-block-post-date, .wp-block-post-terms, .wp-block-post-author-name, .wp-block-term-name, .wp-block-read-more, .kerbit-neighbors .wp-block-post-navigation-link) > a:not([class*="wp-element-button"], [class*="wp-block-navigation"], [class*="wp-block-social"], [class*="page-numbers"], .kerbit-toc *, .is-style-row *, .wp-block-tag-cloud *, .is-style-tags *, :has(img)):is(:hover, :focus-visible),
+.wp-block-post-template > .wp-block-post:hover .wp-block-post-title > a,
+a:is(.wp-block-read-more, .wp-block-post-excerpt__more-link):is(:hover, :focus-visible) {
+	background-size: 100% 1px, 100% 1px;
+}
+
+/* Titles, dates and lists of links are known as links, so they rest without a line. */
+:is(.wp-block-site-title, .wp-block-post-title, .wp-block-post-date, .wp-block-post-terms, .wp-block-term-name, .wp-block-breadcrumbs, .wp-block-archives-list, .wp-block-categories-list, .wp-block-page-list, .wp-block-latest-posts, .wp-block-rss, .kerbit-meta, .kerbit-footer) {
+	--kerbit-link-line: transparent;
+}
+
+/* In a sentence the line has to stay. An icon already marks the lines with address, phone and mail. */
+:is(.kerbit-meta, .kerbit-footer) p:not(.wp-block-icon + p, .wp-block-site-title) {
+	--kerbit-link-line: initial;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:is(p, li, dd, td, cite, figcaption, .wp-block-post-title, .wp-block-post-date, .wp-block-post-terms, .wp-block-post-author-name, .wp-block-term-name, .wp-block-read-more, .kerbit-neighbors .wp-block-post-navigation-link) > a:not([class*="wp-element-button"], [class*="wp-block-navigation"], [class*="wp-block-social"], [class*="page-numbers"], .kerbit-toc *, .is-style-row *, .wp-block-tag-cloud *, .is-style-tags *, :has(img)),
+	a:is(.wp-block-read-more, .wp-block-post-excerpt__more-link) {
+		transition: background-size var(--wp--custom--motion--base) var(--wp--custom--motion--ease), color var(--wp--custom--motion--fast) var(--wp--custom--motion--ease);
+	}
+}
+
+@media (forced-colors: active) {
+	:is(.wp-block-post-terms.is-style-tags, .wp-block-tag-cloud.is-style-outline) a:is(:hover, :focus-visible),
+	.wp-block-categories.is-style-row :is(a:hover, .current-cat > a) {
+		text-decoration: underline;
+	}
+
+	:is(p, li, dd, td, cite, figcaption, .wp-block-post-title, .wp-block-post-date, .wp-block-post-terms, .wp-block-post-author-name, .wp-block-term-name, .wp-block-read-more, .kerbit-neighbors .wp-block-post-navigation-link) > a:not([class*="wp-element-button"], [class*="wp-block-navigation"], [class*="wp-block-social"], [class*="page-numbers"], .kerbit-toc *, .is-style-row *, .wp-block-tag-cloud *, .is-style-tags *, :has(img)),
+	a:is(.wp-block-read-more, .wp-block-post-excerpt__more-link) {
+		text-decoration-line: underline;
 	}
 }

@@ -2,7 +2,7 @@
 /**
  * Title: Page for visitors
  * Slug: kerbit/page-visit
- * Categories: kerbit-pages, page
+ * Categories: kerbit-pages
  * Description: Opening, address with opening hours and an invitation to the cellar.
  * Block Types: core/post-content
  * Post Types: page

@@ -2,7 +2,7 @@
 /**
  * Title: Home page
  * Slug: kerbit/page-home
- * Categories: kerbit-pages, page
+ * Categories: kerbit-pages
  * Description: Opening, what matters here, the people, the courses, dishes, address and an invitation.
  * Block Types: core/post-content
  * Post Types: page

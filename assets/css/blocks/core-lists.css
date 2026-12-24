@@ -94,3 +94,43 @@
 		transition: background-size var(--wp--custom--motion--base) var(--wp--custom--motion--ease);
 	}
 }
+
+/* In the sidebar a long list scrolls in its own place. */
+.kerbit-sidebar :is(.wp-block-categories-list, .wp-block-archives-list) {
+	max-height: 20rem;
+	overflow-y: auto;
+	scrollbar-width: thin;
+}
+
+.kerbit-sidebar :is(.wp-block-categories-list, .wp-block-archives-list):has(> li:nth-child(8)) {
+	padding-block-end: 2.5rem;
+	mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+}
+
+.kerbit-sidebar :is(.wp-block-categories-list, .wp-block-archives-list, .wp-block-latest-posts, .wp-block-latest-comments) > li:last-child {
+	border-block-end: 0;
+}
+
+.wp-block-latest-posts > li:has(> .wp-block-latest-posts__featured-image.alignleft) {
+	display: grid;
+	grid-template-columns: 4.5rem 1fr;
+	column-gap: 1rem;
+	align-content: center;
+}
+
+.wp-block-latest-posts > li > .wp-block-latest-posts__featured-image.alignleft {
+	grid-row: 1 / span 2;
+	float: none;
+	margin: 0;
+}
+
+.wp-block-latest-posts > li > .wp-block-latest-posts__featured-image.alignleft img {
+	display: block;
+	width: 4.5rem;
+	height: 4.5rem;
+	object-fit: cover;
+}
+
+.wp-block-latest-posts > li > .wp-block-latest-posts__featured-image.alignleft ~ .wp-block-latest-posts__post-title {
+	align-self: end;
+}

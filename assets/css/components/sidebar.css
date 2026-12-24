@@ -1,0 +1,89 @@
+/* The blog and a post beside the sidebar. */
+.kerbit-with-sidebar > .wp-block-column {
+	min-width: 0;
+}
+
+/* The column sets the width here, not the page. */
+.kerbit-with-sidebar > .wp-block-column:nth-last-child(2) :is(.has-global-padding, .alignfull, .alignwide) {
+	max-width: none;
+	padding-inline: 0;
+	margin-inline: 0;
+}
+
+.kerbit-with-sidebar > .wp-block-column:nth-last-child(2) .has-global-padding > * {
+	max-width: none;
+}
+
+@media (min-width: 48.875rem) {
+	.kerbit-with-sidebar > .wp-block-column:last-child {
+		flex-grow: 0;
+	}
+}
+
+.kerbit-sidebar__part + .kerbit-sidebar__part {
+	padding-block-start: var(--wp--preset--spacing--40);
+	border-block-start: 1px solid var(--wp--preset--color--line);
+}
+
+.kerbit-sidebar :is(.wp-block-search, .wp-block-archives-dropdown select) {
+	width: 100%;
+}
+
+/* Contents, article and sidebar. On smaller screens the contents stand above the article. */
+@media (min-width: 48.875rem) {
+	.wp-block-columns.kerbit-with-toc {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 20rem;
+	}
+
+	.kerbit-with-toc > .wp-block-column:last-child {
+		grid-row: 1 / span 2;
+		grid-column: 2;
+	}
+}
+
+@media (min-width: 80rem) {
+	.wp-block-columns.kerbit-with-toc {
+		grid-template-columns: 14rem minmax(0, 1fr) 18rem;
+	}
+
+	.kerbit-with-toc > .wp-block-column:last-child {
+		grid-row: 1;
+		grid-column: 3;
+	}
+
+	.kerbit-toc {
+		position: sticky;
+		inset-block-start: calc(7rem + var(--kerbit-bar, 0rem));
+		max-height: calc(100vh - 9rem - var(--kerbit-bar, 0rem));
+		overflow-y: auto;
+		scrollbar-width: thin;
+	}
+}
+
+/* The script fills the list on the page, in the editor it stays empty and visible. */
+body:not(.editor-styles-wrapper) .kerbit-with-toc > .wp-block-column:first-child:not(:has(.is-filled)) {
+	display: none;
+}
+
+@media (min-width: 80rem) {
+	body:not(.editor-styles-wrapper) .kerbit-with-toc:not(:has(.kerbit-toc.is-filled)) {
+		grid-template-columns: minmax(0, 1fr) 18rem;
+	}
+
+	body:not(.editor-styles-wrapper) .kerbit-with-toc:not(:has(.kerbit-toc.is-filled)) > .wp-block-column:last-child {
+		grid-column: 2;
+	}
+}
+
+/* A new site has no tags and topics yet. A heading over nothing stays away. */
+.kerbit-sidebar__part:not(:has(> :nth-child(2), > .wp-block-search)),
+.kerbit-sidebar__part:has(> .kerbit-topics):not(:has(li)) {
+	display: none;
+}
+
+/* The search brings its own line. */
+.kerbit-sidebar__part:has(> .wp-block-search) + .kerbit-sidebar__part {
+	padding-block-start: 0;
+	border-block-start: 0;
+}

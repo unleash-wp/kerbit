@@ -1,0 +1,81 @@
+/* A post with sidebar and the pattern "Long article". */
+.wp-block-group.kerbit-facts-line {
+	padding-block: 1.5rem;
+	border-block: 1px solid var(--wp--preset--color--line);
+}
+
+.kerbit-facts-line .wp-block-icon {
+	color: var(--wp--preset--color--accent);
+}
+
+.kerbit-toc ol {
+	position: relative;
+	display: grid;
+	gap: 0.75rem;
+	padding: 0;
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	list-style: none;
+	border-inline-start: 2px solid var(--wp--preset--color--line);
+}
+
+/* One mark for the whole list. The script tells it the row that is being read, and it glides there. */
+.kerbit-toc ol::before {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: -2px;
+	height: var(--kerbit-toc-height, 0);
+	content: "";
+	border-inline-start: 2px solid var(--wp--preset--color--accent);
+	opacity: var(--kerbit-toc-seen, 0);
+	translate: 0 var(--kerbit-toc-top, 0);
+}
+
+.kerbit-toc a {
+	display: block;
+	padding-inline-start: 1rem;
+	color: var(--wp--preset--color--muted);
+	text-decoration: none;
+}
+
+.kerbit-toc a:is(:hover, [aria-current]) {
+	color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.kerbit-toc ol::before {
+		transition: translate var(--wp--custom--motion--base) var(--wp--custom--motion--ease), height var(--wp--custom--motion--base) var(--wp--custom--motion--ease), opacity var(--wp--custom--motion--fast) var(--wp--custom--motion--ease);
+	}
+
+	.kerbit-toc a {
+		transition: color var(--wp--custom--motion--fast) var(--wp--custom--motion--ease);
+	}
+}
+
+@media (forced-colors: active) {
+	.kerbit-toc ol {
+		border-color: canvas;
+	}
+}
+
+.kerbit-toc__h3 {
+	padding-inline-start: 1rem;
+}
+
+.wp-block-group.kerbit-author {
+	padding-block: var(--wp--preset--spacing--40);
+	margin-block-start: var(--wp--preset--spacing--50);
+	border-block-start: 1px solid var(--wp--preset--color--line);
+}
+
+.kerbit-author .wp-block-post-author-biography {
+	color: var(--wp--preset--color--muted);
+}
+
+.wp-block-group.kerbit-call {
+	padding: var(--wp--preset--spacing--40);
+}
+
+.wp-block-media-text.kerbit-aside-picture {
+	column-gap: var(--wp--preset--spacing--40);
+}
